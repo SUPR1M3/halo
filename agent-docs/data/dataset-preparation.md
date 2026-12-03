@@ -273,7 +273,24 @@ width of `input_ids` (`int32`).
 
 A map's callable is pickled once per map, not per worker task (`_PickledOnceCallable`,
 `halo/data/pipeline/coordinated_map.py`), so a 190-worker bake of `HuggingFaceH4/ultrachat_200k` takes 69 s as chat
-rows and 50 s as packed text.
+rows and 50 s as packed text. When the pool starts by fork, as on Linux and macOS, it is not pickled at all: the map
+holds it in a table under its content-derived cache name while it runs (`held_for_forked_workers`,
+`halo/data/pipeline/map_callable_pickler.py`), the forked workers inherit that table, and each task carries only the
+key, which is also what `datasets` fingerprints. Any other start method gets the one pickle, which keeps dill for the
+callable and hands each object it captures to the C pickler when the C pickler takes it whole and names nothing in
+the main script (`pickle_map_callable`). For Gemma 4's tokenizer on a 16-worker Linux bake, the fork path skips 16
+task sends of 25.5 MB and each worker's 2.1-2.5 s unpickle.
+
+A text-mode bake splits its tokenizing map by text, not rows (`balance_by` on `coordinated_map`): `datasets` gives
+each worker an equal count of rows, and a worker holding the long documents then ran up to 3.9 s after the first
+finished on a 16-worker Linux bake of Gemma 4 (Modal run 5 trace, one launch). The map instead runs over 64
+contiguous ranges per worker, each holding an equal number of characters, through the same per-row function, so the
+rows, their order and their values do not change.
+
+The filter that drops a map's rejection rows (`filter_rejected_rows`, same module) reads integer-list `input_ids` and
+`attention_mask` columns as Arrow batches (`valid_token_rows`) instead of building a Python list per row; any other
+column type keeps the per-row `is_valid_example`. On the 100,000-document FineWeb-Edu sample with Gemma 4's
+tokenizer the filter falls from 7.9 s to 0.2 s at 8 workers.
 
 The pack runs on the `--num_proc` workers too. TRL packs each 1000-row batch on its own, so every worker
 packs whole batches and the artifact holds the same rows at any worker count. Packed rows store no

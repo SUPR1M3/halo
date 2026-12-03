@@ -3,6 +3,9 @@
 import logging
 from typing import Any
 
+import numpy as np
+import pyarrow as pa
+import pyarrow.compute as pc
 from datasets import Dataset, DatasetDict
 
 from halo.runtime.ranks import is_local_main_process
@@ -61,6 +64,36 @@ def is_valid_example(row: dict[str, Any], filter_field: str = "input_ids") -> bo
         return False
     mask = row.get("attention_mask")
     return mask is None or any(mask)
+
+
+def _is_token_id_list(data_type: pa.DataType) -> bool:
+    if not (pa.types.is_list(data_type) or pa.types.is_large_list(data_type)):
+        return False
+    return pa.types.is_integer(data_type.value_type) or pa.types.is_boolean(data_type.value_type)
+
+
+def holds_token_id_rows(dataset: Dataset, filter_field: str = "input_ids") -> bool:
+    """Whether :func:`valid_token_rows` decides as :func:`is_valid_example` on ``dataset``: ``filter_field`` and any
+    ``attention_mask`` are lists of integers."""
+    schema = dataset.data.schema
+    if filter_field not in schema.names or not _is_token_id_list(schema.field(filter_field).type):
+        return False
+    return "attention_mask" not in schema.names or _is_token_id_list(schema.field("attention_mask").type)
+
+
+def valid_token_rows(batch: pa.Table, filter_field: str = "input_ids") -> pa.Array:
+    """:func:`is_valid_example` over an Arrow batch of :func:`holds_token_id_rows` columns, read without building a
+    Python list per row: ``filter_field`` non-null and non-empty, and ``attention_mask`` null or holding a non-zero."""
+    ids = batch.column(filter_field).combine_chunks()
+    keep = np.array(pc.fill_null(pc.greater(pc.list_value_length(ids), 0), False), dtype=bool)
+    if "attention_mask" in batch.column_names:
+        mask = batch.column("attention_mask").combine_chunks()
+        nonzero = pc.not_equal(pc.cast(pc.list_flatten(mask), pa.int64()), 0)
+        rows_with_nonzero = pc.filter(pc.list_parent_indices(mask), nonzero).to_numpy()
+        attends = np.array(mask.is_null(), dtype=bool)
+        attends[rows_with_nonzero] = True
+        keep &= attends
+    return pa.array(keep)
 
 
 def dataset_total_size(dataset: Dataset | DatasetDict) -> int:

@@ -1,0 +1,793 @@
+{
+ "summary": {
+  "variant": "stock",
+  "tokenizer": "gemma-tok",
+  "num_proc": 16,
+  "clock_ns": [
+   77450613237,
+   123152051365
+  ],
+  "stage_s": 45.701,
+  "rows": 100000,
+  "tokens": 103527061,
+  "kit_content_sha256": "dae5e4493a27859e",
+  "platform": "linux",
+  "start_method": "fork"
+ },
+ "lanes": [
+  {
+   "pid": 187,
+   "name": "main"
+  },
+  {
+   "pid": 213,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97595422990,
+     "seconds": 7.65,
+     "where": "start"
+    },
+    {
+     "start": 114729001936,
+     "end": 117909824018,
+     "seconds": 3.18,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.05,
+   "encode_s": 13.42,
+   "build_s": 0.08,
+   "batch_s": 14.1,
+   "arrow_write_s": 0.93,
+   "unpickle_s": 2.05
+  },
+  {
+   "pid": 214,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97658322666,
+     "seconds": 7.71,
+     "where": "start"
+    },
+    {
+     "start": 114193630433,
+     "end": 117909824018,
+     "seconds": 3.72,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 14.46,
+   "encode_s": 12.88,
+   "build_s": 0.07,
+   "batch_s": 13.55,
+   "arrow_write_s": 0.88,
+   "unpickle_s": 2.05
+  },
+  {
+   "pid": 215,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97721300850,
+     "seconds": 7.77,
+     "where": "start"
+    },
+    {
+     "start": 114888059505,
+     "end": 117909824018,
+     "seconds": 3.02,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 14.98,
+   "encode_s": 13.4,
+   "build_s": 0.08,
+   "batch_s": 14.1,
+   "arrow_write_s": 0.86,
+   "unpickle_s": 2.15
+  },
+  {
+   "pid": 216,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97784941236,
+     "seconds": 7.84,
+     "where": "start"
+    },
+    {
+     "start": 117522391785,
+     "end": 117909824018,
+     "seconds": 0.39,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 17.49,
+   "encode_s": 15.67,
+   "build_s": 0.09,
+   "batch_s": 16.42,
+   "arrow_write_s": 1.05,
+   "unpickle_s": 2.21
+  },
+  {
+   "pid": 217,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97851605740,
+     "seconds": 7.9,
+     "where": "start"
+    },
+    {
+     "start": 115270076844,
+     "end": 117909824018,
+     "seconds": 2.64,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.23,
+   "encode_s": 13.6,
+   "build_s": 0.08,
+   "batch_s": 14.29,
+   "arrow_write_s": 0.92,
+   "unpickle_s": 2.14
+  },
+  {
+   "pid": 218,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97920395755,
+     "seconds": 7.97,
+     "where": "start"
+    },
+    {
+     "start": 114251806298,
+     "end": 117909824018,
+     "seconds": 3.66,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 13.99,
+   "encode_s": 12.49,
+   "build_s": 0.07,
+   "batch_s": 13.15,
+   "arrow_write_s": 0.83,
+   "unpickle_s": 2.29
+  },
+  {
+   "pid": 219,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 97988030590,
+     "seconds": 8.04,
+     "where": "start"
+    },
+    {
+     "start": 115215847139,
+     "end": 117909824018,
+     "seconds": 2.69,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 14.92,
+   "encode_s": 13.32,
+   "build_s": 0.08,
+   "batch_s": 14.01,
+   "arrow_write_s": 0.9,
+   "unpickle_s": 2.26
+  },
+  {
+   "pid": 220,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98059323734,
+     "seconds": 8.11,
+     "where": "start"
+    },
+    {
+     "start": 116371215879,
+     "end": 117909824018,
+     "seconds": 1.54,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 16.09,
+   "encode_s": 14.4,
+   "build_s": 0.08,
+   "batch_s": 15.13,
+   "arrow_write_s": 0.95,
+   "unpickle_s": 2.18
+  },
+  {
+   "pid": 221,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98145885337,
+     "seconds": 8.2,
+     "where": "start"
+    },
+    {
+     "start": 115550931669,
+     "end": 117909824018,
+     "seconds": 2.36,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.07,
+   "encode_s": 13.46,
+   "build_s": 0.08,
+   "batch_s": 14.15,
+   "arrow_write_s": 0.91,
+   "unpickle_s": 2.29
+  },
+  {
+   "pid": 222,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98221912801,
+     "seconds": 8.27,
+     "where": "start"
+    },
+    {
+     "start": 115945372323,
+     "end": 117909824018,
+     "seconds": 1.96,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.39,
+   "encode_s": 13.79,
+   "build_s": 0.08,
+   "batch_s": 14.48,
+   "arrow_write_s": 0.89,
+   "unpickle_s": 2.28
+  },
+  {
+   "pid": 223,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98309902454,
+     "seconds": 8.36,
+     "where": "start"
+    },
+    {
+     "start": 116219751071,
+     "end": 117909824018,
+     "seconds": 1.69,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.7,
+   "encode_s": 14.03,
+   "build_s": 0.08,
+   "batch_s": 14.75,
+   "arrow_write_s": 0.94,
+   "unpickle_s": 2.15
+  },
+  {
+   "pid": 224,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98395078617,
+     "seconds": 8.45,
+     "where": "start"
+    },
+    {
+     "start": 116140238647,
+     "end": 117909824018,
+     "seconds": 1.77,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.42,
+   "encode_s": 13.74,
+   "build_s": 0.08,
+   "batch_s": 14.43,
+   "arrow_write_s": 0.98,
+   "unpickle_s": 2.26
+  },
+  {
+   "pid": 225,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98490774590,
+     "seconds": 8.54,
+     "where": "start"
+    },
+    {
+     "start": 115657700619,
+     "end": 117909824018,
+     "seconds": 2.25,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 14.96,
+   "encode_s": 13.33,
+   "build_s": 0.08,
+   "batch_s": 14.01,
+   "arrow_write_s": 0.94,
+   "unpickle_s": 2.15
+  },
+  {
+   "pid": 226,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98572576983,
+     "seconds": 8.62,
+     "where": "start"
+    },
+    {
+     "start": 114727690956,
+     "end": 117909824018,
+     "seconds": 3.18,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 13.81,
+   "encode_s": 12.28,
+   "build_s": 0.07,
+   "batch_s": 12.95,
+   "arrow_write_s": 0.85,
+   "unpickle_s": 2.28
+  },
+  {
+   "pid": 227,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98672016545,
+     "seconds": 8.72,
+     "where": "start"
+    },
+    {
+     "start": 115630603762,
+     "end": 117909824018,
+     "seconds": 2.28,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 14.77,
+   "encode_s": 13.18,
+   "build_s": 0.08,
+   "batch_s": 13.87,
+   "arrow_write_s": 0.89,
+   "unpickle_s": 2.11
+  },
+  {
+   "pid": 228,
+   "name": "map worker",
+   "gaps": [
+    {
+     "start": 89948780980,
+     "end": 98780554897,
+     "seconds": 8.83,
+     "where": "start"
+    },
+    {
+     "start": 116558102395,
+     "end": 117909824018,
+     "seconds": 1.35,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 15.63,
+   "encode_s": 13.98,
+   "build_s": 0.08,
+   "batch_s": 14.7,
+   "arrow_write_s": 0.91,
+   "unpickle_s": 2.09
+  },
+  {
+   "pid": 232,
+   "name": "map manager"
+  },
+  {
+   "pid": 286,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118451618813,
+     "seconds": 0.54,
+     "where": "start"
+    },
+    {
+     "start": 122452509970,
+     "end": 123151900675,
+     "seconds": 0.7,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 4.0,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 287,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118456139643,
+     "seconds": 0.55,
+     "where": "start"
+    },
+    {
+     "start": 122198372191,
+     "end": 123151900675,
+     "seconds": 0.95,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.74,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 288,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118459987922,
+     "seconds": 0.55,
+     "where": "start"
+    },
+    {
+     "start": 122288467574,
+     "end": 123151900675,
+     "seconds": 0.86,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.83,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 289,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118460705262,
+     "seconds": 0.55,
+     "where": "start"
+    }
+   ],
+   "shard_s": 4.49,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 290,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118462225582,
+     "seconds": 0.55,
+     "where": "start"
+    },
+    {
+     "start": 122437066222,
+     "end": 123151900675,
+     "seconds": 0.71,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.97,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 291,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118464497542,
+     "seconds": 0.55,
+     "where": "start"
+    },
+    {
+     "start": 122151874874,
+     "end": 123151900675,
+     "seconds": 1.0,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.69,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 292,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118469445481,
+     "seconds": 0.56,
+     "where": "start"
+    },
+    {
+     "start": 122349445038,
+     "end": 123151900675,
+     "seconds": 0.8,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.88,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 293,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118474407181,
+     "seconds": 0.56,
+     "where": "start"
+    },
+    {
+     "start": 122642133935,
+     "end": 123151900675,
+     "seconds": 0.51,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 4.17,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 294,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118474204531,
+     "seconds": 0.56,
+     "where": "start"
+    },
+    {
+     "start": 122397035545,
+     "end": 123151900675,
+     "seconds": 0.75,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.92,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 295,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118476309861,
+     "seconds": 0.57,
+     "where": "start"
+    },
+    {
+     "start": 122360943497,
+     "end": 123151900675,
+     "seconds": 0.79,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.88,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 296,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118478868330,
+     "seconds": 0.57,
+     "where": "start"
+    },
+    {
+     "start": 122483260118,
+     "end": 123151900675,
+     "seconds": 0.67,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 4.0,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 297,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118481072350,
+     "seconds": 0.57,
+     "where": "start"
+    },
+    {
+     "start": 122536263614,
+     "end": 123151900675,
+     "seconds": 0.62,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 4.05,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 298,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118482855330,
+     "seconds": 0.57,
+     "where": "start"
+    },
+    {
+     "start": 122379576666,
+     "end": 123151900675,
+     "seconds": 0.77,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.9,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 299,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118483455950,
+     "seconds": 0.57,
+     "where": "start"
+    },
+    {
+     "start": 122131306746,
+     "end": 123151900675,
+     "seconds": 1.02,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.65,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 300,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118486179870,
+     "seconds": 0.58,
+     "where": "start"
+    },
+    {
+     "start": 122269582225,
+     "end": 123151900675,
+     "seconds": 0.88,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.78,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 301,
+   "name": "filter worker",
+   "gaps": [
+    {
+     "start": 117909854428,
+     "end": 118486298080,
+     "seconds": 0.58,
+     "where": "start"
+    },
+    {
+     "start": 122462921980,
+     "end": 123151900675,
+     "seconds": 0.69,
+     "where": "tail"
+    }
+   ],
+   "shard_s": 3.98,
+   "encode_s": 0.0,
+   "build_s": 0.0,
+   "batch_s": 0.0,
+   "arrow_write_s": 0.0,
+   "unpickle_s": 0.0
+  },
+  {
+   "pid": 305,
+   "name": "filter manager"
+  }
+ ]
+}

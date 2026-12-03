@@ -1,0 +1,15 @@
+{
+ "variant": "arrow+cpickle",
+ "tokenizer": "gemma-tok",
+ "num_proc": 4,
+ "clock_ns": [
+  4939131075059083,
+  4939172135373833
+ ],
+ "stage_s": 41.06,
+ "rows": 100000,
+ "tokens": 103527061,
+ "kit_content_sha256": "dae5e4493a27859e",
+ "platform": "darwin",
+ "start_method": "fork"
+}

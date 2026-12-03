@@ -1,6 +1,7 @@
 """Rank-coordinated dataset map, filter, whole-dataset transform and pack: the load rank runs each operation to a
 deterministic cache file and the others load it back. Set ``HF_DATASETS_CACHE`` to a directory all ranks share."""
 
+import collections
 import contextlib
 import functools
 import inspect
@@ -9,7 +10,7 @@ import os
 import shutil
 import types
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import datasets
@@ -27,7 +28,18 @@ from halo.data.pipeline.map_cache_key import (
     stamp_cache_key,
     transform_cache_name,
 )
-from halo.data.pipeline.rejected_rows import dataset_total_size, is_valid_example, report_rejected_rows
+from halo.data.pipeline.map_callable_pickler import (
+    held_for_forked_workers,
+    load_inherited_map_callable,
+    pickle_map_callable,
+)
+from halo.data.pipeline.rejected_rows import (
+    dataset_total_size,
+    holds_token_id_rows,
+    is_valid_example,
+    report_rejected_rows,
+    valid_token_rows,
+)
 from halo.data.sources.dataset_cache import publish_cached_download
 from halo.env import env_int
 from halo.hardware import available_cpu_count
@@ -37,6 +49,10 @@ from halo.runtime.filesystem import fs_aware_makedirs, is_fs_load_rank
 from halo.runtime.ranks import get_global_rank, get_local_world_size, is_local_main_process
 
 logger = logging.getLogger(__name__)
+
+# Ranges per worker in a map balanced by text: each worker gets an equal count of them, so equal text, and each call
+# returns a few hundred rows rather than the worker's whole share at once.
+_RANGES_PER_WORKER = 64
 
 # Where :func:`scratch_dataset_maps` redirects coordinated operations, for its block.
 _scratch_cache_dir: str | None = None
@@ -138,21 +154,34 @@ def _load_map_callable(payload: bytes, cache_key: str) -> Callable:
 
 class _PickledOnceCallable:
     """A multi-worker map callable that pickles itself once: ``datasets`` pickles the callable into each task serially,
-    about a second each for a captured tokenizer. ``cache_key`` rides along so the fingerprint ``datasets`` takes of
-    the bytes, which hold no helper's source, changes with the cache name."""
+    about a second each for a captured tokenizer. While :meth:`held_for_forked_workers` holds it for a fork-started
+    pool, it travels as a key the workers look up instead. ``cache_key`` rides along so the fingerprint ``datasets``
+    takes of either form, which holds no helper's source, changes with the cache name."""
 
     def __init__(self, fn: Callable, fn_kwargs: dict | None, cache_key: str):
         self._fn = functools.partial(fn, **fn_kwargs) if fn_kwargs else fn
         self._cache_key = cache_key
         self._payload: bytes | None = None
+        self._inherited_key: str | None = None
 
     def __call__(self, *args, **kwargs):
         return self._fn(*args, **kwargs)
 
+    @contextlib.contextmanager
+    def held_for_forked_workers(self) -> Iterator[None]:
+        with held_for_forked_workers(self._fn, self._cache_key) as key:
+            self._inherited_key = key
+            try:
+                yield
+            finally:
+                self._inherited_key = None
+
     def __reduce__(self):
+        if self._inherited_key is not None:
+            return load_inherited_map_callable, (self._inherited_key,)
         if self._payload is None:
-            # The pickler the pool's task queue uses, so a worker rebuilds what a per-task pickle would carry.
-            self._payload = bytes(ForkingPickler.dumps(self._fn))
+            # Loaded by the pool's own unpickler, so a worker rebuilds what a per-task pickle would carry.
+            self._payload = pickle_map_callable(self._fn)
         return _load_map_callable, (self._payload, self._cache_key)
 
 
@@ -216,8 +245,10 @@ def _cached_map_or_filter(
     cache_file_name = map_cache_file_name(operation, fn, dataset, desc, op_kwargs, cache_key_extras=cache_key_extras)
     # Wrapped after the naming, which reads the bare callable's source and closure. A coroutine function stays bare:
     # datasets' map and filter pick their async path off the callable they are handed.
+    held = contextlib.nullcontext()
     if _maps_in_workers(num_proc) and not inspect.iscoroutinefunction(fn):
         fn = _PickledOnceCallable(fn, op_kwargs.pop("fn_kwargs", None), cache_file_name)
+        held = fn.held_for_forked_workers()
 
     run_operation = getattr(dataset, operation)
     if operation == "map" and isinstance(dataset, DatasetDict):
@@ -226,13 +257,36 @@ def _cached_map_or_filter(
             run_operation = functools.partial(_map_with_columns_by_split, dataset)
             op_kwargs = {**op_kwargs, "remove_columns": by_split}
 
-    return coordinated_dataset_operation(
-        lambda **kwargs: run_operation(fn, desc=desc, **op_kwargs, **kwargs),
-        dataset=dataset,
-        operation_name=operation_name,
-        num_proc=num_proc,
-        cache_file_name=cache_file_name,
-    )
+    with held:
+        return coordinated_dataset_operation(
+            lambda **kwargs: run_operation(fn, desc=desc, **op_kwargs, **kwargs),
+            dataset=dataset,
+            operation_name=operation_name,
+            num_proc=num_proc,
+            cache_file_name=cache_file_name,
+        )
+
+
+def _text_balanced_ranges(dataset: Dataset, column: str, parts: int) -> Dataset:
+    """At most ``parts`` contiguous row ranges of ``dataset``, in order, holding equal numbers of characters of
+    ``column``."""
+    lengths = pc.fill_null(pc.utf8_length(dataset.with_format("arrow")[column]), 0).to_numpy()
+    cumulative = np.cumsum(lengths)
+    total = int(cumulative[-1]) if len(cumulative) else 0
+    cuts = np.searchsorted(cumulative, total * np.arange(1, parts) / parts, side="left") + 1
+    bounds = np.unique(np.clip(np.concatenate([[0], cuts, [len(dataset)]]), 0, len(dataset)))
+    return Dataset.from_dict({"start": bounds[:-1].tolist(), "end": bounds[1:].tolist()})
+
+
+def _map_ranges(ranges: dict, rows: Dataset, fn: Callable) -> dict[str, list]:
+    """``fn`` over every row of each range, in order, given each row as a per-row map gives it."""
+    out = collections.defaultdict(list)
+    for start, end in zip(ranges["start"], ranges["end"], strict=True):
+        block = rows[start:end]
+        for i in range(end - start):
+            for key, value in fn({name: values[i] for name, values in block.items()}).items():
+                out[key].append(value)
+    return dict(out)
 
 
 def coordinated_map(
@@ -241,11 +295,38 @@ def coordinated_map(
     desc: str | None = None,
     num_proc: int = DATASET_NUM_PROC,
     cache_key_extras: dict | None = None,
+    balance_by: str | None = None,
     **map_kwargs,
 ) -> Dataset | DatasetDict:
     """COLLECTIVE: a deterministically-cached ``dataset.map``; ``cache_key_extras`` keys the output-affecting tunables
-    the function's source and closure do not show."""
-    return _cached_map_or_filter("map", dataset, map_fn, desc, num_proc, map_kwargs, cache_key_extras)
+    the function's source and closure do not show. ``balance_by`` names a string column to split the work by: the
+    workers get contiguous ranges of equal text in it, not ``datasets``' shards of equal rows, so they end together. It
+    applies to a per-row map that drops every source column, on a ``Dataset`` with ``num_proc`` above 1, and leaves
+    the rows, their order and their values as the plain map writes them."""
+    balanced = (
+        balance_by is not None
+        and _maps_in_workers(num_proc)
+        and isinstance(dataset, Dataset)
+        and (pa.types.is_string(kind := dataset.data.schema.field(balance_by).type) or pa.types.is_large_string(kind))
+    )
+    if not balanced:
+        return _cached_map_or_filter("map", dataset, map_fn, desc, num_proc, map_kwargs, cache_key_extras)
+    if set(map_kwargs) != {"remove_columns"} or sorted(map_kwargs["remove_columns"]) != sorted(dataset.column_names):
+        raise ValueError(
+            f"coordinated_map balances only a per-row map that drops every source column; balance_by={balance_by!r} "
+            f"got {sorted(map_kwargs)}. Pass remove_columns=dataset.column_names alone, or drop balance_by."
+        )
+    # The ranges' map takes the plain map's cache name as its key: the source rows and map_fn are not in its own.
+    source = map_cache_file_name("map", map_fn, dataset, desc, map_kwargs, cache_key_extras=cache_key_extras)
+    return _cached_map_or_filter(
+        "map",
+        _text_balanced_ranges(dataset, balance_by, num_proc * _RANGES_PER_WORKER),
+        functools.partial(_map_ranges, rows=dataset, fn=map_fn),
+        desc,
+        num_proc,
+        {"batched": True, "batch_size": 1, "remove_columns": ["start", "end"]},
+        {"balanced_map": source},
+    )
 
 
 def coordinated_filter(
@@ -257,6 +338,29 @@ def coordinated_filter(
 ) -> Dataset | DatasetDict:
     """COLLECTIVE: a deterministically-cached ``dataset.filter``."""
     return _cached_map_or_filter("filter", dataset, filter_fn, desc, num_proc, filter_kwargs)
+
+
+def filter_rejected_rows(
+    dataset: Dataset | DatasetDict,
+    filter_field: str = "input_ids",
+    desc: str | None = None,
+    num_proc: int = DATASET_NUM_PROC,
+) -> Dataset | DatasetDict:
+    """COLLECTIVE: :func:`coordinated_filter` by :func:`is_valid_example`. Unformatted token-id rows are judged on
+    Arrow batches by :func:`valid_token_rows`, the same verdict without turning every row into Python lists."""
+    splits = dataset.values() if isinstance(dataset, DatasetDict) else (dataset,)
+    if not all(split.format["type"] is None and holds_token_id_rows(split, filter_field) for split in splits):
+        return coordinated_filter(
+            dataset, functools.partial(is_valid_example, filter_field=filter_field), desc=desc, num_proc=num_proc
+        )
+    filtered = coordinated_filter(
+        dataset.with_format("arrow"),
+        functools.partial(valid_token_rows, filter_field=filter_field),
+        desc=desc,
+        num_proc=num_proc,
+        batched=True,
+    )
+    return filtered.with_format(None)
 
 
 def _run_or_record(work: Callable[[], Any], label: str) -> tuple[Any, BaseException | None]:
@@ -412,11 +516,8 @@ def coordinated_map_and_filter(
         cache_key_extras=cache_key_extras,
     )
 
-    filtered = coordinated_filter(
-        processed,
-        functools.partial(is_valid_example, filter_field=filter_field),
-        desc=f"filtering rejected {filter_field}",
-        num_proc=num_proc,
+    filtered = filter_rejected_rows(
+        processed, filter_field, desc=f"filtering rejected {filter_field}", num_proc=num_proc
     )
 
     report_rejected_rows(original_size, dataset_total_size(filtered), f"processing (checked via {filter_field})")
@@ -453,8 +554,10 @@ def coordinated_pack(
     pack = functools.partial(
         _pack_batches, rows=documents.with_format("arrow"), seq_length=seq_length, strategy=strategy
     )
+    held = contextlib.nullcontext()
     if _maps_in_workers(num_proc):
         pack = _PickledOnceCallable(pack, None, cache_file_name)
+        held = pack.held_for_forked_workers()
 
     def pack_rows(**operation_kwargs) -> Dataset:
         if not len(dataset):  # inside the work, so a rank's empty shard raises on every rank
@@ -463,9 +566,14 @@ def coordinated_pack(
             pack, batched=True, batch_size=1, remove_columns=["batch_start"], desc=operation_name, **operation_kwargs
         )
 
-    packed = coordinated_dataset_operation(
-        pack_rows, dataset=dataset, operation_name=operation_name, num_proc=num_proc, cache_file_name=cache_file_name
-    )
+    with held:
+        packed = coordinated_dataset_operation(
+            pack_rows,
+            dataset=dataset,
+            operation_name=operation_name,
+            num_proc=num_proc,
+            cache_file_name=cache_file_name,
+        )
     # TRL's own restore: the input's format, its format columns joined by the ones the packer added.
     source_format = documents.format
     added = [name for name in packed.column_names if name not in documents.column_names]

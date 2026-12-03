@@ -1,0 +1,1223 @@
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135279373578, "end": 135281597568, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135474515314, "end": 135476828973, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135532401589, "end": 135533769229, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135620057002, "end": 135621128482, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135673283008, "end": 135674962478, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135676288458, "end": 135895127661, "generation": 2}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 135935608658, "end": 135936957668, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136012996622, "end": 136014250332, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136079488837, "end": 136080819417, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136141952772, "end": 136144215272, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136205860407, "end": 136207058447, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136331270647, "end": 136332871727, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136496536914, "end": 136498283994, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136565554979, "end": 136567094999, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136635268004, "end": 136637229553, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136813731010, "end": 136815511519, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136872535435, "end": 136873604485, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136915278242, "end": 136916365182, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 136975589537, "end": 136977642447, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137036443062, "end": 137038808552, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137046381051, "end": 137324174232, "generation": 2}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137353346020, "end": 137354466150, "generation": 0}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137358733519, "end": 137360310070, "generation": 0}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137403805467, "end": 137404843276, "generation": 0}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137414386946, "end": 137417079155, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137584769624, "end": 137586992944, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 137806440079, "end": 137808355628, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 138009771054, "end": 138012047104, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 138225533128, "end": 138227956147, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 138587418019, "end": 138590220989, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 138802596732, "end": 138806084992, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 140988459040, "end": 141033079736, "generation": 0}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 141502078935, "end": 141554656130, "generation": 0}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 141556017310, "end": 141692889478, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 141693209629, "end": 142010609461, "generation": 2}
+{"pid": 382, "role": "main", "op": "setup", "phase": "tokenizer load", "start": 135148931828, "end": 142727876084}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 142982605004, "end": 142984430253, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "gc", "start": 143061644747, "end": 143063501727, "generation": 1}
+{"pid": 382, "role": "main", "op": "setup", "phase": "arrow write", "start": 144530319607, "end": 144530324007}
+{"pid": 382, "role": "main", "op": "setup", "phase": "sample load", "start": 142729414733, "end": 144540901516}
+{"pid": 382, "role": "main", "op": "map", "phase": "payload pickle", "start": 144541441886, "end": 145151002452}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint", "start": 144541236106, "end": 145161819531}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145162843001, "end": 145163003881}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145164376441, "end": 145164521890}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145165749060, "end": 145165890050}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145166754590, "end": 145166882990}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145167724460, "end": 145167851110}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145168659030, "end": 145168810990}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145169639830, "end": 145169790490}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145170579370, "end": 145170722680}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145171510680, "end": 145171639600}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145172444500, "end": 145172562010}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145173475490, "end": 145173601040}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145174441229, "end": 145174558300}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145175382129, "end": 145175499249}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145176322649, "end": 145176436579}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145177259649, "end": 145177374079}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 145178229859, "end": 145178344249}
+{"pid": 382, "role": "main", "op": "map", "phase": "pool start", "start": 145179723139, "end": 145695538422}
+{"pid": 382, "role": "main", "op": "map", "phase": "gc", "start": 145717143630, "end": 145718508279, "generation": 0}
+{"pid": 382, "role": "main", "op": "map", "phase": "manager start", "start": 145699925641, "end": 145791858783}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 145815340241, "end": 145837121399, "bytes": 26755793}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 145837121399, "end": 145889861274, "bytes": 26755793}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 145889933104, "end": 145896498563, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 145896498563, "end": 145951327768, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 145951376228, "end": 145955264118, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 145955264118, "end": 146011135683, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146011184303, "end": 146015896692, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146015896692, "end": 146074495487, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146074572457, "end": 146084442236, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146084442236, "end": 146145069442, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146145107342, "end": 146149062642, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146149062642, "end": 146212160448, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146212195948, "end": 146216401588, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146216401588, "end": 146284254993, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146284296523, "end": 146288237933, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146288237933, "end": 146354869968, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146354917778, "end": 146359142258, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146359142258, "end": 146421499054, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146421560404, "end": 146426056404, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146426056404, "end": 146495352809, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146495389379, "end": 146499836059, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146499836059, "end": 146573953614, "bytes": 26755795}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146573992364, "end": 146577735424, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146577735424, "end": 146655410088, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146655450519, "end": 146670983327, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146670983327, "end": 146758588922, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146758628612, "end": 146763082341, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146763082341, "end": 146854573855, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146854652405, "end": 146860650265, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146860650265, "end": 146954271879, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task pickle", "start": 146954314309, "end": 146958149539, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "task send", "start": 146958149539, "end": 147047849293, "bytes": 26755799}
+{"pid": 382, "role": "main", "op": "map", "phase": "waiting for first result", "start": 145699410801, "end": 148271585696}
+{"pid": 382, "role": "main", "op": "map", "phase": "result collection", "start": 148271585696, "end": 166802234857}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint", "start": 167094709234, "end": 167097091414}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 167099992964, "end": 167100132004}
+{"pid": 382, "role": "main", "op": "map", "phase": "concat", "start": 167085542825, "end": 167100367354}
+{"pid": 382, "role": "main", "op": "map", "phase": "fingerprint (transform)", "start": 167102938544, "end": 167103037493}
+{"pid": 382, "role": "main", "op": "map", "phase": "operation", "start": 144541001376, "end": 167103115804}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167109687273, "end": 167109767043}
+{"pid": 382, "role": "main", "op": "filter", "phase": "payload pickle", "start": 167110528943, "end": 167139738811}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167110346933, "end": 167146032050}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167147726730, "end": 167147877450}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167150117490, "end": 167150231340}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167150399120, "end": 167150578300}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167151870970, "end": 167151975080}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167152119480, "end": 167152227000}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167153383180, "end": 167153521180}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167153658650, "end": 167153804610}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167154910940, "end": 167155003210}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167155131250, "end": 167155297450}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167156511380, "end": 167156609040}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167156797220, "end": 167156911030}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167158139600, "end": 167158300509}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167158436340, "end": 167158556760}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167159717880, "end": 167159814469}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167159951729, "end": 167160119860}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167161217569, "end": 167161309729}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167161439949, "end": 167161559549}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167162583919, "end": 167162700529}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167162826379, "end": 167162932319}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167163958939, "end": 167164049969}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167164174219, "end": 167164279469}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167165398809, "end": 167165490019}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167165632169, "end": 167165772109}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167167043509, "end": 167167139429}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167167309819, "end": 167167417389}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167168568519, "end": 167168689389}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167168821019, "end": 167168928059}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167170018749, "end": 167170112229}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167170234909, "end": 167170401989}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167171551689, "end": 167171704219}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167171842229, "end": 167172026379}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 167174315379, "end": 167174593339}
+{"pid": 382, "role": "main", "op": "filter", "phase": "gc", "start": 167576363980, "end": 167587077019, "generation": 1}
+{"pid": 382, "role": "main", "op": "filter", "phase": "pool start", "start": 167177115888, "end": 167589633359}
+{"pid": 382, "role": "main", "op": "filter", "phase": "manager start", "start": 167591515859, "end": 167647908775}
+{"pid": 382, "role": "main", "op": "filter", "phase": "waiting for first result", "start": 167591306429, "end": 167806195464}
+{"pid": 382, "role": "main", "op": "filter", "phase": "result collection", "start": 167806195464, "end": 168034123868}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint", "start": 168144459389, "end": 168146048329}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 168149333449, "end": 168149468958}
+{"pid": 382, "role": "main", "op": "filter", "phase": "concat", "start": 168134940580, "end": 168149793149}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 168151823918, "end": 168151941109}
+{"pid": 382, "role": "main", "op": "filter", "phase": "fingerprint (transform)", "start": 168157500688, "end": 168157549488}
+{"pid": 382, "role": "main", "op": "filter", "phase": "operation", "start": 167103179733, "end": 168157905128}
+{"pid": 382, "role": "main", "op": "done", "phase": "fingerprint (transform)", "start": 168161434588, "end": 168161519228}
+{"pid": 382, "role": "main", "op": "done", "phase": "gc", "start": 170146971933, "end": 170418725498, "generation": 2}
+{"pid": 408, "role": "forked", "op": "map", "phase": "process start", "start": 145290785209, "end": 145290785209}
+{"pid": 408, "role": "forked", "op": "map", "phase": "gc", "start": 146311952911, "end": 146375902257, "generation": 0}
+{"pid": 408, "role": "forked", "op": "map", "phase": "unpickle", "start": 145942603249, "end": 148211200391, "bytes": 26752905}
+{"pid": 408, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145303451538, "end": 145889868634, "bytes": 26755793}
+{"pid": 408, "role": "forked", "op": "map", "phase": "task load", "start": 145889868634, "end": 148211447361, "bytes": 26755793}
+{"pid": 408, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148217146711, "end": 148217499680}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 148426342204, "end": 148427474114, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 148777312956, "end": 148779145056, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 149095744990, "end": 149097403170, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 149448184213, "end": 149450100963, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 149732697212, "end": 149734109841, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 150110208972, "end": 150111790222, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 150550465452, "end": 150552493442, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 148219487690, "end": 150814181964, "rows": 1000, "encode_ns": 2459747518, "build_ns": 9896258}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 150814181964, "end": 151193102555}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 151651996304, "end": 151666042612, "generation": 1}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 152081338114, "end": 152083412434, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 152443388946, "end": 152445311466, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 152940428518, "end": 152943045068, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 153355832576, "end": 153358133466, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 151193102555, "end": 153617654286, "rows": 1000, "encode_ns": 2310613748, "build_ns": 12091660}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 153617654286, "end": 153724847537}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 154170106363, "end": 154172265572, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 154527164675, "end": 154528923824, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 154941921912, "end": 154944511502, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 155304028104, "end": 155305982174, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 155696854733, "end": 155698845583, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 153724847537, "end": 155922618435, "rows": 1000, "encode_ns": 2083396004, "build_ns": 12247252}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 155922618435, "end": 156024491607}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 156500856472, "end": 156503332172, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 156881894106, "end": 156884270706, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 157239883629, "end": 157247226509, "generation": 1}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 157586343162, "end": 157588181882, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 157955214374, "end": 157957182903, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 156024491607, "end": 158223840061, "rows": 1000, "encode_ns": 2087937872, "build_ns": 12816900}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 158223840061, "end": 158318505013}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 158803046830, "end": 158805562870, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 159244359684, "end": 159247200573, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 159680715564, "end": 159683253943, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 160117740543, "end": 160119800892, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 160513213467, "end": 160515364347, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 158318505013, "end": 160747066116, "rows": 1000, "encode_ns": 2310453382, "build_ns": 14524423}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 160747066116, "end": 160856253517}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 161411250850, "end": 161414634820, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 161858471514, "end": 161860958424, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 162450396027, "end": 162453143457, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 162850734806, "end": 162853000666, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 163311447101, "end": 163325735599, "generation": 1}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 160856253517, "end": 163601275238, "rows": 1000, "encode_ns": 2616419939, "build_ns": 16497747}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 163601275238, "end": 163720412038}
+{"pid": 408, "role": "worker", "op": "map", "phase": "gc", "start": 164115506176, "end": 164117505976, "generation": 0}
+{"pid": 408, "role": "worker", "op": "map", "phase": "batch", "start": 163720412038, "end": 164207228499, "rows": 250, "encode_ns": 455584821, "build_ns": 4425413}
+{"pid": 408, "role": "worker", "op": "map", "phase": "arrow write", "start": 164207228499, "end": 164227004347}
+{"pid": 408, "role": "worker", "op": "map", "phase": "shard", "start": 148212046321, "end": 164234025096, "rank": 0, "rows": 6250}
+{"pid": 409, "role": "forked", "op": "map", "phase": "process start", "start": 145323353476, "end": 145323353476}
+{"pid": 409, "role": "forked", "op": "map", "phase": "gc", "start": 146365498298, "end": 146440215343, "generation": 0}
+{"pid": 409, "role": "forked", "op": "map", "phase": "unpickle", "start": 146004946303, "end": 148291314555, "bytes": 26752905}
+{"pid": 409, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145333271545, "end": 145951282748, "bytes": 26755795}
+{"pid": 409, "role": "forked", "op": "map", "phase": "task load", "start": 145951282748, "end": 148292980225, "bytes": 26755795}
+{"pid": 409, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148300798694, "end": 148301325544}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 148587067151, "end": 148588429551, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 148908296285, "end": 148909971635, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 149233030470, "end": 149234583339, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 149563542894, "end": 149565073644, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 150027040179, "end": 150029534089, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 150334649637, "end": 150336075177, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 150577306670, "end": 150579087200, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 148304452093, "end": 150750582499, "rows": 1000, "encode_ns": 2315761486, "build_ns": 9683642}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 150750582499, "end": 151104623873}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 151477228320, "end": 151490956358, "generation": 1}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 151848633696, "end": 151850990026, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 152175143647, "end": 152176938247, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 152537205189, "end": 152539309009, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 152910169410, "end": 152912240810, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 151104623873, "end": 153153130622, "rows": 1000, "encode_ns": 1927576858, "build_ns": 10936974}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 153153130622, "end": 153244341395}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 153607429706, "end": 153609505816, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 153946986920, "end": 153948921669, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 154652443695, "end": 154655617145, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 155010052297, "end": 155011911367, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 155365331659, "end": 155367343109, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 153244341395, "end": 155662824245, "rows": 1000, "encode_ns": 2309320864, "build_ns": 12308327}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 155662824245, "end": 155766872437}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 156192146114, "end": 156194631934, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 156639979103, "end": 156642974533, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 157006307827, "end": 157013997327, "generation": 1}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 157384407918, "end": 157386849838, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 157680795815, "end": 157682360595, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 155766872437, "end": 157915615357, "rows": 1000, "encode_ns": 2040676779, "build_ns": 12450251}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 157915615357, "end": 158013939429}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 158426604103, "end": 158428781863, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 158787416841, "end": 158789228651, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 159257286013, "end": 159259820143, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 159686720543, "end": 159689623043, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 160104661974, "end": 160107088864, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 158013939429, "end": 160363596470, "rows": 1000, "encode_ns": 2230353744, "build_ns": 14196262}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 160363596470, "end": 160462910072}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 160861262206, "end": 160863326696, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 161218036406, "end": 161220109306, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 161669412499, "end": 161672001399, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 162013231001, "end": 162015051641, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 162356404544, "end": 162367781994, "generation": 1}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 160462910072, "end": 162638916113, "rows": 1000, "encode_ns": 2063758219, "build_ns": 14063635}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 162638916113, "end": 162736201945}
+{"pid": 409, "role": "worker", "op": "map", "phase": "gc", "start": 163192515630, "end": 163194870190, "generation": 0}
+{"pid": 409, "role": "worker", "op": "map", "phase": "batch", "start": 162736201945, "end": 163474507888, "rows": 250, "encode_ns": 702703362, "build_ns": 5456084}
+{"pid": 409, "role": "worker", "op": "map", "phase": "arrow write", "start": 163474507888, "end": 163503938905}
+{"pid": 409, "role": "worker", "op": "map", "phase": "shard", "start": 148293744454, "end": 163511333375, "rank": 1, "rows": 6250}
+{"pid": 410, "role": "forked", "op": "map", "phase": "process start", "start": 145355590353, "end": 145355590353}
+{"pid": 410, "role": "forked", "op": "map", "phase": "gc", "start": 146398318625, "end": 146453463372, "generation": 0}
+{"pid": 410, "role": "forked", "op": "map", "phase": "unpickle", "start": 146065742378, "end": 148310327193, "bytes": 26752905}
+{"pid": 410, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145365730642, "end": 146011125533, "bytes": 26755795}
+{"pid": 410, "role": "forked", "op": "map", "phase": "task load", "start": 146011125533, "end": 148310560153, "bytes": 26755795}
+{"pid": 410, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148318892072, "end": 148319551282}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 148818009892, "end": 148819541472, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 149136795567, "end": 149138225507, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 149462329762, "end": 149463561282, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 149782525078, "end": 149784307028, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 150084872024, "end": 150086334404, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 150379364134, "end": 150380724974, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 148322455582, "end": 150526915944, "rows": 1000, "encode_ns": 2081597086, "build_ns": 8892643}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 150526915944, "end": 150870516370}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 151321026554, "end": 151340020932, "generation": 1}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 151684940101, "end": 151687153530, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 152124372031, "end": 152126696551, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 152485725703, "end": 152487898513, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 152916209920, "end": 152918256700, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 150870516370, "end": 153270653813, "rows": 1000, "encode_ns": 2288566629, "build_ns": 11605217}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 153270653813, "end": 153388859793}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 153788773652, "end": 153791114342, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 154175081372, "end": 154177336902, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 154565964881, "end": 154568091051, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 154941263282, "end": 154943267482, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 155302783544, "end": 155304762524, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 153388859793, "end": 155530810396, "rows": 1000, "encode_ns": 2036962875, "build_ns": 11993751}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 155530810396, "end": 155632366048}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 156120459649, "end": 156122953769, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 156513012752, "end": 156515101031, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 156986448739, "end": 156994214638, "generation": 1}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 157360005340, "end": 157362390320, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 157751291149, "end": 157753221679, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 155632366048, "end": 158058016385, "rows": 1000, "encode_ns": 2312257958, "build_ns": 13856451}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 158058016385, "end": 158161255297}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 158684969540, "end": 158687808960, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 159080341076, "end": 159082450544, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 159537474233, "end": 159540038973, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 159902781639, "end": 159904663798, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 160301949946, "end": 160303891596, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 158161255297, "end": 160554508064, "rows": 1000, "encode_ns": 2274361966, "build_ns": 14433765}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 160554508064, "end": 160662595174}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 161070718207, "end": 161072984997, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 161471454055, "end": 161473635215, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 161880641492, "end": 161882856742, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 162241227233, "end": 162243546343, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 162683428009, "end": 162695582128, "generation": 1}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 160662595174, "end": 163004628024, "rows": 1000, "encode_ns": 2220431433, "build_ns": 14416276}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 163004628024, "end": 163106665787}
+{"pid": 410, "role": "worker", "op": "map", "phase": "gc", "start": 163623882006, "end": 163626996336, "generation": 0}
+{"pid": 410, "role": "worker", "op": "map", "phase": "batch", "start": 163106665787, "end": 163730858927, "rows": 250, "encode_ns": 589420735, "build_ns": 5425616}
+{"pid": 410, "role": "worker", "op": "map", "phase": "arrow write", "start": 163730858927, "end": 163756275455}
+{"pid": 410, "role": "worker", "op": "map", "phase": "shard", "start": 148311340603, "end": 163764892805, "rank": 2, "rows": 6250}
+{"pid": 411, "role": "forked", "op": "map", "phase": "process start", "start": 145378900321, "end": 145378900321}
+{"pid": 411, "role": "forked", "op": "map", "phase": "gc", "start": 146480970600, "end": 146532407987, "generation": 0}
+{"pid": 411, "role": "forked", "op": "map", "phase": "unpickle", "start": 146126232663, "end": 148394087437, "bytes": 26752905}
+{"pid": 411, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145388170910, "end": 146074406077, "bytes": 26755795}
+{"pid": 411, "role": "forked", "op": "map", "phase": "task load", "start": 146074406077, "end": 148394358106, "bytes": 26755795}
+{"pid": 411, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148401480146, "end": 148402063916}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 148694083253, "end": 148695810622, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 149010417727, "end": 149011892727, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 149418989825, "end": 149420532265, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 149859972392, "end": 149862507811, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 150185550917, "end": 150187045187, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 150543387663, "end": 150545289502, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 150874047250, "end": 150875563280, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 148404559396, "end": 151137694970, "rows": 1000, "encode_ns": 2597661775, "build_ns": 10017326}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 151137694970, "end": 151555855332}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 152258794411, "end": 152273169319, "generation": 1}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 152783060360, "end": 152785414830, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 153201567378, "end": 153203868598, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 153570123799, "end": 153572134779, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 154180039562, "end": 154183177782, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 151555855332, "end": 154462300010, "rows": 1000, "encode_ns": 2785242841, "build_ns": 13869178}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 154462300010, "end": 154589992110}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 155091642831, "end": 155094153251, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 155632013408, "end": 155634812137, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 156126459538, "end": 156128818768, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 156718520457, "end": 156721918307, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 157229864290, "end": 157232473890, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 154589992110, "end": 157487340960, "rows": 1000, "encode_ns": 2769052323, "build_ns": 14658505}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 157487340960, "end": 157612874290}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 158117281410, "end": 158120074260, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 158577946670, "end": 158580130260, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 158999498112, "end": 159007241762, "generation": 1}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 159450801630, "end": 159453088339, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 160067934117, "end": 160070817607, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 157612874290, "end": 160391703468, "rows": 1000, "encode_ns": 2659058590, "build_ns": 14797670}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 160391703468, "end": 160511725337}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 161045611649, "end": 161048607629, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 161573049097, "end": 161575773497, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 162010276511, "end": 162012801921, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 162493304664, "end": 162496454254, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 162878274164, "end": 162880479774, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 160511725337, "end": 163212524728, "rows": 1000, "encode_ns": 2575260027, "build_ns": 15952904}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 163212524728, "end": 163332183169}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 163911480563, "end": 163914583693, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 164360824217, "end": 164363276996, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 164763087434, "end": 164765330604, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 165213973839, "end": 165216525839, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 165673759734, "end": 165687141363, "generation": 1}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 163332183169, "end": 165970576972, "rows": 1000, "encode_ns": 2509956967, "build_ns": 17598803}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 165970576972, "end": 166081220373}
+{"pid": 411, "role": "worker", "op": "map", "phase": "gc", "start": 166542133248, "end": 166544880627, "generation": 0}
+{"pid": 411, "role": "worker", "op": "map", "phase": "batch", "start": 166081220373, "end": 166689878656, "rows": 250, "encode_ns": 577932710, "build_ns": 5050901}
+{"pid": 411, "role": "worker", "op": "map", "phase": "arrow write", "start": 166689878656, "end": 166723973343}
+{"pid": 411, "role": "worker", "op": "map", "phase": "shard", "start": 148395227036, "end": 166730766003, "rank": 3, "rows": 6250}
+{"pid": 412, "role": "forked", "op": "map", "phase": "process start", "start": 145401263579, "end": 145401263579}
+{"pid": 412, "role": "forked", "op": "map", "phase": "gc", "start": 146584999543, "end": 146646081209, "generation": 0}
+{"pid": 412, "role": "forked", "op": "map", "phase": "unpickle", "start": 146203404678, "end": 148485434499, "bytes": 26752905}
+{"pid": 412, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145412096108, "end": 146144974202, "bytes": 26755795}
+{"pid": 412, "role": "forked", "op": "map", "phase": "task load", "start": 146144974202, "end": 148485721039, "bytes": 26755795}
+{"pid": 412, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148492415298, "end": 148492959718}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 148774706606, "end": 148776187016, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 149251896028, "end": 149254851378, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 149642883758, "end": 149644405478, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 149973832873, "end": 149975423283, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 150249239013, "end": 150250579863, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 150477845877, "end": 150479054297, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 150891181529, "end": 150893178689, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 148495277588, "end": 151062885537, "rows": 1000, "encode_ns": 2435233047, "build_ns": 9615000}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 151062885537, "end": 151427722254}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 151841271007, "end": 151858303545, "generation": 1}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 152244106192, "end": 152245995862, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 152953913327, "end": 152957363007, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 153374018754, "end": 153376056774, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 153779858513, "end": 153781652982, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 151427722254, "end": 154052071252, "rows": 1000, "encode_ns": 2491830887, "build_ns": 12543832}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 154052071252, "end": 154177172502}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 154623917927, "end": 154626348027, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 155004956377, "end": 155006756697, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 155412406795, "end": 155414342065, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 155941914753, "end": 155944519813, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 156359884202, "end": 156361767532, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 154177172502, "end": 156623210604, "rows": 1000, "encode_ns": 2330924907, "build_ns": 13080960}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 156623210604, "end": 156730041407}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 157238962309, "end": 157242127979, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 157590388422, "end": 157592501532, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 158070980534, "end": 158078567724, "generation": 1}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 158497001487, "end": 158499311647, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 158835302037, "end": 158837156437, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 156730041407, "end": 159083983275, "rows": 1000, "encode_ns": 2238083345, "build_ns": 13517432}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 159083983275, "end": 159185414448}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 159513693225, "end": 159515554095, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 159947559365, "end": 159949992595, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 160281405908, "end": 160283611078, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 160650842705, "end": 160652835235, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 161127638853, "end": 161130209743, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 159185414448, "end": 161362714054, "rows": 1000, "encode_ns": 2063423894, "build_ns": 13548455}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 161362714054, "end": 161457951566}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 161862809243, "end": 161865070013, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 162255360942, "end": 162257961752, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 162628647263, "end": 162630940173, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 162984295016, "end": 162986200316, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 163420025072, "end": 163431074771, "generation": 1}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 161457951566, "end": 163717505248, "rows": 1000, "encode_ns": 2149731108, "build_ns": 13202289}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 163717505248, "end": 163813503881}
+{"pid": 412, "role": "worker", "op": "map", "phase": "gc", "start": 164222500237, "end": 164225120027, "generation": 0}
+{"pid": 412, "role": "worker", "op": "map", "phase": "batch", "start": 163813503881, "end": 164346857058, "rows": 250, "encode_ns": 503515855, "build_ns": 4610959}
+{"pid": 412, "role": "worker", "op": "map", "phase": "arrow write", "start": 164346857058, "end": 164369878106}
+{"pid": 412, "role": "worker", "op": "map", "phase": "shard", "start": 148486437939, "end": 164378777095, "rank": 4, "rows": 6250}
+{"pid": 413, "role": "forked", "op": "map", "phase": "process start", "start": 145428059436, "end": 145428059436}
+{"pid": 413, "role": "forked", "op": "map", "phase": "gc", "start": 146276329704, "end": 146277334893, "generation": 0}
+{"pid": 413, "role": "forked", "op": "map", "phase": "gc", "start": 146718313744, "end": 146772954011, "generation": 0}
+{"pid": 413, "role": "forked", "op": "map", "phase": "unpickle", "start": 146275661473, "end": 148694995742, "bytes": 26752905}
+{"pid": 413, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145438922395, "end": 146212137938, "bytes": 26755795}
+{"pid": 413, "role": "forked", "op": "map", "phase": "task load", "start": 146212137938, "end": 148695267572, "bytes": 26755795}
+{"pid": 413, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148700517922, "end": 148701043302}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 148921493634, "end": 148922623354, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 149220451191, "end": 149221782831, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 149478058111, "end": 149479255191, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 149735961541, "end": 149737070471, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 150062348816, "end": 150063685956, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 150353181056, "end": 150354604795, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 150668170644, "end": 150690083183, "generation": 1}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 148703144372, "end": 150824774983, "rows": 1000, "encode_ns": 2004935300, "build_ns": 8298373}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 150824774983, "end": 151149966419}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 151529351645, "end": 151531595184, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 151882328133, "end": 151884278952, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 152265744810, "end": 152267957550, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 152677601948, "end": 152679923808, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 153005700013, "end": 153007611483, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 151149966419, "end": 153234580045, "rows": 1000, "encode_ns": 1980416162, "build_ns": 11568088}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 153234580045, "end": 153337187197}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 153742230116, "end": 153744417376, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 154188107261, "end": 154190633851, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 154630492727, "end": 154632808656, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 154907207065, "end": 154908633545, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 155274939486, "end": 155276896736, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 153337187197, "end": 155505603098, "rows": 1000, "encode_ns": 2056818141, "build_ns": 12739532}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 155505603098, "end": 155601276150}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 156001891508, "end": 156004483608, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 156348436643, "end": 156352863153, "generation": 1}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 156668454601, "end": 156670435531, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 157059928133, "end": 157061912673, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 157510647788, "end": 157513193078, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 155601276150, "end": 157733723681, "rows": 1000, "encode_ns": 2027348959, "build_ns": 13580182}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 157733723681, "end": 157824018294}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 158364691439, "end": 158367612268, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 158816047419, "end": 158818373308, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 159246161533, "end": 159248329453, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 159593288800, "end": 159595272740, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 159943355236, "end": 159945010785, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 157824018294, "end": 160271471599, "rows": 1000, "encode_ns": 2327563404, "build_ns": 14614487}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 160271471599, "end": 160377881869}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 160761530415, "end": 160763882875, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 161207438736, "end": 161209891076, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 161628537193, "end": 161630532002, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 161980980024, "end": 161990241373, "generation": 1}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 162284311630, "end": 162286109130, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 160377881869, "end": 162519964572, "rows": 1000, "encode_ns": 2030640976, "build_ns": 13930830}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 162519964572, "end": 162611218815}
+{"pid": 413, "role": "worker", "op": "map", "phase": "gc", "start": 163097892887, "end": 163100532187, "generation": 0}
+{"pid": 413, "role": "worker", "op": "map", "phase": "batch", "start": 162611218815, "end": 163221784028, "rows": 250, "encode_ns": 580686699, "build_ns": 4433373}
+{"pid": 413, "role": "worker", "op": "map", "phase": "arrow write", "start": 163221784028, "end": 163250013465}
+{"pid": 413, "role": "worker", "op": "map", "phase": "shard", "start": 148695842222, "end": 163270068064, "rank": 5, "rows": 6250}
+{"pid": 414, "role": "forked", "op": "map", "phase": "process start", "start": 145453755304, "end": 145453755304}
+{"pid": 414, "role": "forked", "op": "map", "phase": "gc", "start": 146772650501, "end": 146825732057, "generation": 0}
+{"pid": 414, "role": "forked", "op": "map", "phase": "unpickle", "start": 146346548989, "end": 148757536028, "bytes": 26752905}
+{"pid": 414, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145464064243, "end": 146284040393, "bytes": 26755795}
+{"pid": 414, "role": "forked", "op": "map", "phase": "task load", "start": 146284040393, "end": 148757809157, "bytes": 26755795}
+{"pid": 414, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148763904327, "end": 148764419617}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 149029599186, "end": 149031053386, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 149405543166, "end": 149407153696, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 149715978093, "end": 149717340593, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 149996932371, "end": 149998356601, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 150325268948, "end": 150326798597, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 150594169609, "end": 150595517719, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 150930658856, "end": 150960566604, "generation": 1}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 148766761867, "end": 151101211743, "rows": 1000, "encode_ns": 2209981872, "build_ns": 9036275}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 151101211743, "end": 151458122451}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 151878980093, "end": 151881032343, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 152224039623, "end": 152225890003, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 152583579396, "end": 152585774486, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 152991906084, "end": 152994106814, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 153373059194, "end": 153375150044, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 151458122451, "end": 153660147892, "rows": 1000, "encode_ns": 2094373943, "build_ns": 10918817}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 153660147892, "end": 153760045834}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 154253378796, "end": 154255759826, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 154650704035, "end": 154652725905, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 155040508175, "end": 155042968014, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 155474916080, "end": 155478476600, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 155850362800, "end": 155852315950, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 153760045834, "end": 156093876071, "rows": 1000, "encode_ns": 2224019223, "build_ns": 13002271}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 156093876071, "end": 156194844324}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 156583036507, "end": 156585190466, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 157000123868, "end": 157006222297, "generation": 1}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 157400204997, "end": 157402126347, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 157757955869, "end": 157759759779, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 158072146794, "end": 158074361374, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 156194844324, "end": 158358433159, "rows": 1000, "encode_ns": 2055502202, "build_ns": 12900765}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 158358433159, "end": 158458590340}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 158973211925, "end": 158976186855, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 159398141133, "end": 159400645753, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 159907480678, "end": 159910059778, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 160255887090, "end": 160257760120, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 160759469385, "end": 160762196375, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 158458590340, "end": 161013045392, "rows": 1000, "encode_ns": 2432101191, "build_ns": 15054597}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 161013045392, "end": 161124210023}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 161681928708, "end": 161684771448, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 162064997167, "end": 162067181787, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 162512041932, "end": 162514570612, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 162999437455, "end": 163010338144, "generation": 1}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 163391652564, "end": 163393530284, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 161124210023, "end": 163702716670, "rows": 1000, "encode_ns": 2440421058, "build_ns": 15617732}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 163702716670, "end": 163809592241}
+{"pid": 414, "role": "worker", "op": "map", "phase": "gc", "start": 164295372182, "end": 164298133782, "generation": 0}
+{"pid": 414, "role": "worker", "op": "map", "phase": "batch", "start": 163809592241, "end": 164432015901, "rows": 250, "encode_ns": 590232449, "build_ns": 4628004}
+{"pid": 414, "role": "worker", "op": "map", "phase": "arrow write", "start": 164432015901, "end": 164459328009}
+{"pid": 414, "role": "worker", "op": "map", "phase": "shard", "start": 148758428547, "end": 164467031828, "rank": 6, "rows": 6250}
+{"pid": 415, "role": "forked", "op": "map", "phase": "process start", "start": 145481854511, "end": 145481854511}
+{"pid": 415, "role": "forked", "op": "map", "phase": "gc", "start": 146894285993, "end": 146961650278, "generation": 0}
+{"pid": 415, "role": "forked", "op": "map", "phase": "unpickle", "start": 146415835954, "end": 148747537738, "bytes": 26752905}
+{"pid": 415, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145491508500, "end": 146354759108, "bytes": 26755795}
+{"pid": 415, "role": "forked", "op": "map", "phase": "task load", "start": 146354759108, "end": 148747849368, "bytes": 26755795}
+{"pid": 415, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148753877918, "end": 148754443378}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 149028856296, "end": 149030289726, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 149406471846, "end": 149408144556, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 149694684554, "end": 149696058034, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 150120745402, "end": 150122545031, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 150461391598, "end": 150463043418, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 150783450616, "end": 150785020836, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 151140888750, "end": 151165730428, "generation": 1}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 148756876448, "end": 151317263844, "rows": 1000, "encode_ns": 2430704366, "build_ns": 9953135}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 151317263844, "end": 151714772448}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 152203390745, "end": 152205951085, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 152678239698, "end": 152680847168, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 153191376869, "end": 153194030919, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 153618124775, "end": 153620507705, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 154127375386, "end": 154129805235, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 151714772448, "end": 154444505471, "rows": 1000, "encode_ns": 2601215778, "build_ns": 12979394}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 154444505471, "end": 154564955741}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 155045473754, "end": 155048272484, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 155414987345, "end": 155416820985, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 155805852854, "end": 155807954564, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 156187985824, "end": 156190098184, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 156623374534, "end": 156625515664, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 154564955741, "end": 156884111176, "rows": 1000, "encode_ns": 2209756155, "build_ns": 12959493}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 156884111176, "end": 156989738918}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 157511137028, "end": 157513803358, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 157936298115, "end": 157942086884, "generation": 1}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 158377057238, "end": 158379431567, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 158840638506, "end": 158842865696, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 159304064400, "end": 159306443459, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 156989738918, "end": 159623717838, "rows": 1000, "encode_ns": 2511911368, "build_ns": 14680991}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 159623717838, "end": 159739356570}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 160132713231, "end": 160135010201, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 160542342014, "end": 160544568564, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 160877625655, "end": 160879269574, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 161295823520, "end": 161297853269, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 161651756540, "end": 161653469911, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 159739356570, "end": 162062102987, "rows": 1000, "encode_ns": 2206325111, "build_ns": 14735399}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 162062102987, "end": 162158335000}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 162539385940, "end": 162541341760, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 162930834660, "end": 162932924300, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 163403219583, "end": 163405569473, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 163859069987, "end": 163869466826, "generation": 1}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 164429178981, "end": 164432135771, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 162158335000, "end": 164634422875, "rows": 1000, "encode_ns": 2355623649, "build_ns": 15878714}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 164634422875, "end": 164743702926}
+{"pid": 415, "role": "worker", "op": "map", "phase": "gc", "start": 165226567608, "end": 165229200858, "generation": 0}
+{"pid": 415, "role": "worker", "op": "map", "phase": "batch", "start": 164743702926, "end": 165449006461, "rows": 250, "encode_ns": 672379263, "build_ns": 5235676}
+{"pid": 415, "role": "worker", "op": "map", "phase": "arrow write", "start": 165449006461, "end": 165479711099}
+{"pid": 415, "role": "worker", "op": "map", "phase": "shard", "start": 148748403718, "end": 165486491258, "rank": 7, "rows": 6250}
+{"pid": 416, "role": "forked", "op": "map", "phase": "process start", "start": 145508361539, "end": 145508361539}
+{"pid": 416, "role": "forked", "op": "map", "phase": "gc", "start": 146456742692, "end": 146457804221, "generation": 0}
+{"pid": 416, "role": "forked", "op": "map", "phase": "gc", "start": 146988932126, "end": 147054055742, "generation": 0}
+{"pid": 416, "role": "forked", "op": "map", "phase": "unpickle", "start": 146486409740, "end": 148750098848, "bytes": 26752905}
+{"pid": 416, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145518538848, "end": 146421476814, "bytes": 26755795}
+{"pid": 416, "role": "forked", "op": "map", "phase": "task load", "start": 146421476814, "end": 148750298168, "bytes": 26755795}
+{"pid": 416, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148756154577, "end": 148756706528}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 149021378506, "end": 149022656496, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 149335728902, "end": 149337051942, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 149713458283, "end": 149715253793, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 150132036361, "end": 150133785321, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 150412624131, "end": 150414122931, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 150668653184, "end": 150670171614, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 150980374213, "end": 151004898181, "generation": 1}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 148758916907, "end": 151132319731, "rows": 1000, "encode_ns": 2255107818, "build_ns": 9592474}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 151132319731, "end": 151492115858}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 151906104471, "end": 151908686180, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 152392510990, "end": 152395210550, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 152790182870, "end": 152792374459, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 153159344261, "end": 153161246121, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 153587468998, "end": 153589835977, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 151492115858, "end": 153874478145, "rows": 1000, "encode_ns": 2265624707, "build_ns": 12028826}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 153874478145, "end": 153984968247}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 154377214606, "end": 154379531856, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 154795040084, "end": 154797094634, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 155212301791, "end": 155214415591, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 155586148132, "end": 155588413401, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 156113330510, "end": 156115860439, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 153984968247, "end": 156298188617, "rows": 1000, "encode_ns": 2202270145, "build_ns": 12689794}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 156298188617, "end": 156406919829}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 156821503450, "end": 156823741990, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 157372133919, "end": 157377083428, "generation": 1}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 157742877960, "end": 157745174770, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 158139217508, "end": 158141531358, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 158569815521, "end": 158571811930, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 156406919829, "end": 158796931470, "rows": 1000, "encode_ns": 2279503579, "build_ns": 13160779}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 158796931470, "end": 158902960391}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 159387193514, "end": 159390123923, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 159804630555, "end": 159806970955, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 160265877749, "end": 160268344039, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 160631901226, "end": 160634089106, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 161020545692, "end": 161022881282, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 158902960391, "end": 161201023727, "rows": 1000, "encode_ns": 2181585610, "build_ns": 14344209}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 161201023727, "end": 161305004599}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 161761791532, "end": 161764223171, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 162194835817, "end": 162197234577, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 162569793288, "end": 162571981288, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 162988824295, "end": 162997685075, "generation": 1}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 163359417317, "end": 163361365606, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 161305004599, "end": 163616032496, "rows": 1000, "encode_ns": 2195755477, "build_ns": 14929375}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 163616032496, "end": 163728643548}
+{"pid": 416, "role": "worker", "op": "map", "phase": "gc", "start": 164261978694, "end": 164264884034, "generation": 0}
+{"pid": 416, "role": "worker", "op": "map", "phase": "batch", "start": 163728643548, "end": 164388934364, "rows": 250, "encode_ns": 627547358, "build_ns": 5142902}
+{"pid": 416, "role": "worker", "op": "map", "phase": "arrow write", "start": 164388934364, "end": 164417800562}
+{"pid": 416, "role": "worker", "op": "map", "phase": "shard", "start": 148751035228, "end": 164427121131, "rank": 8, "rows": 6250}
+{"pid": 417, "role": "forked", "op": "map", "phase": "process start", "start": 145535136767, "end": 145535136767}
+{"pid": 417, "role": "forked", "op": "map", "phase": "gc", "start": 147078558000, "end": 147158728623, "generation": 0}
+{"pid": 417, "role": "forked", "op": "map", "phase": "unpickle", "start": 146571657534, "end": 148831264182, "bytes": 26752905}
+{"pid": 417, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145544604066, "end": 146495374369, "bytes": 26755795}
+{"pid": 417, "role": "forked", "op": "map", "phase": "task load", "start": 146495374369, "end": 148831464511, "bytes": 26755795}
+{"pid": 417, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148836775701, "end": 148837264601}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 149079340861, "end": 149080534071, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 149403281746, "end": 149404878537, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 149654385898, "end": 149655689597, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 150031130589, "end": 150032845778, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 150342372236, "end": 150343842086, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 150631086717, "end": 150632614407, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 150948943155, "end": 150973449503, "generation": 1}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 148839145561, "end": 151098897204, "rows": 1000, "encode_ns": 2138648590, "build_ns": 8865011}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 151098897204, "end": 151436733173}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 152185024536, "end": 152188729496, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 152511722961, "end": 152513409941, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 152890556812, "end": 152892481692, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 153407410772, "end": 153410273982, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 153768781144, "end": 153770506574, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 151436733173, "end": 154000627125, "rows": 1000, "encode_ns": 2452614946, "build_ns": 12249961}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 154000627125, "end": 154115008677}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 154583223340, "end": 154586064490, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 154910933725, "end": 154912740634, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 155266202127, "end": 155268283187, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 155686054033, "end": 155688361533, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 156208971813, "end": 156211268923, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 154115008677, "end": 156419012618, "rows": 1000, "encode_ns": 2193764491, "build_ns": 12876555}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 156419012618, "end": 156525240231}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 156957905191, "end": 156960505531, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 157336757962, "end": 157341510421, "generation": 1}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 157715018382, "end": 157717075482, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 158338164051, "end": 158340872741, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 158736808906, "end": 158738794235, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 156525240231, "end": 158938869568, "rows": 1000, "encode_ns": 2302465657, "build_ns": 13676199}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 158938869568, "end": 159044906868}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 159524630394, "end": 159527467794, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 159842761532, "end": 159844696972, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 160300614036, "end": 160302958776, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 160742254907, "end": 160744562656, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 161110457584, "end": 161112448414, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 159044906868, "end": 161458444076, "rows": 1000, "encode_ns": 2298158664, "build_ns": 14290366}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 161458444076, "end": 161560243058}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 161909497590, "end": 161911390450, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 162273689961, "end": 162275948301, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 162613750035, "end": 162615848955, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 163041442762, "end": 163050684001, "generation": 1}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 163470246278, "end": 163472609338, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 161560243058, "end": 163724445098, "rows": 1000, "encode_ns": 2049743860, "build_ns": 14748638}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 163724445098, "end": 163823346310}
+{"pid": 417, "role": "worker", "op": "map", "phase": "gc", "start": 164292363092, "end": 164294953332, "generation": 0}
+{"pid": 417, "role": "worker", "op": "map", "phase": "batch", "start": 163823346310, "end": 164411218593, "rows": 250, "encode_ns": 555602329, "build_ns": 4724254}
+{"pid": 417, "role": "worker", "op": "map", "phase": "arrow write", "start": 164411218593, "end": 164435265231}
+{"pid": 417, "role": "worker", "op": "map", "phase": "shard", "start": 148832070962, "end": 164443914190, "rank": 9, "rows": 6250}
+{"pid": 418, "role": "forked", "op": "map", "phase": "process start", "start": 145560197694, "end": 145560197694}
+{"pid": 418, "role": "forked", "op": "map", "phase": "gc", "start": 147183818481, "end": 147263360814, "generation": 0}
+{"pid": 418, "role": "forked", "op": "map", "phase": "unpickle", "start": 146667779778, "end": 149071444292, "bytes": 26752905}
+{"pid": 418, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145570052083, "end": 146573985644, "bytes": 26755795}
+{"pid": 418, "role": "forked", "op": "map", "phase": "task load", "start": 146573985644, "end": 149071757552, "bytes": 26755795}
+{"pid": 418, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 149076812722, "end": 149077259452}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 149334297622, "end": 149335534012, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 149759010919, "end": 149761223039, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 150030097219, "end": 150031409089, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 150382798213, "end": 150384756353, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 150656519935, "end": 150657801285, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 150921047037, "end": 150922518917, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 151222294243, "end": 151249095420, "generation": 1}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 149079123961, "end": 151601973268, "rows": 1000, "encode_ns": 2394554218, "build_ns": 9724668}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 151601973268, "end": 151987564883}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 152352448113, "end": 152354613473, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 152683558088, "end": 152685198048, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 153047559860, "end": 153049534110, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 153380629064, "end": 153382278484, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 153745491276, "end": 153747355055, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 151987564883, "end": 154182581982, "rows": 1000, "encode_ns": 2089051924, "build_ns": 11679402}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 154182581982, "end": 154289614573}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 154667849284, "end": 154670057773, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 155064037013, "end": 155066049322, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 155499608938, "end": 155501980378, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 155858115510, "end": 155859852680, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 156312716305, "end": 156315230625, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 154289614573, "end": 156584270587, "rows": 1000, "encode_ns": 2180642653, "build_ns": 13362645}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 156584270587, "end": 156690715529}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 157045980805, "end": 157047999125, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 157438777464, "end": 157443035594, "generation": 1}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 157791990666, "end": 157793981406, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 158243582939, "end": 158246027519, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 158621180106, "end": 158623130536, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 156690715529, "end": 158868334384, "rows": 1000, "encode_ns": 2062818905, "build_ns": 12933341}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 158868334384, "end": 158968849635}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 159393168703, "end": 159395891533, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 159791621446, "end": 159793738826, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 160526278556, "end": 160529649946, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 161071335477, "end": 161074274517, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 161519662671, "end": 161522047841, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 158968849635, "end": 161795293489, "rows": 1000, "encode_ns": 2699915597, "build_ns": 16997367}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 161795293489, "end": 161910817010}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 162397977311, "end": 162400694151, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 162831573928, "end": 162833930447, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 163247869895, "end": 163250043995, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 163690722491, "end": 163701434030, "generation": 1}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 164150090653, "end": 164152548653, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 161910817010, "end": 164417861292, "rows": 1000, "encode_ns": 2385071319, "build_ns": 15730185}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 164417861292, "end": 164534514093}
+{"pid": 418, "role": "worker", "op": "map", "phase": "gc", "start": 164901132933, "end": 164903262703, "generation": 0}
+{"pid": 418, "role": "worker", "op": "map", "phase": "batch", "start": 164534514093, "end": 165043276332, "rows": 250, "encode_ns": 481085243, "build_ns": 4568557}
+{"pid": 418, "role": "worker", "op": "map", "phase": "arrow write", "start": 165043276332, "end": 165067898240}
+{"pid": 418, "role": "worker", "op": "map", "phase": "shard", "start": 149072354672, "end": 165076066449, "rank": 10, "rows": 6250}
+{"pid": 419, "role": "forked", "op": "map", "phase": "process start", "start": 145583087582, "end": 145583087582}
+{"pid": 419, "role": "forked", "op": "map", "phase": "gc", "start": 147227873767, "end": 147298984831, "generation": 0}
+{"pid": 419, "role": "forked", "op": "map", "phase": "unpickle", "start": 146745308882, "end": 148976953920, "bytes": 26752905}
+{"pid": 419, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145596510911, "end": 146655461908, "bytes": 26755799}
+{"pid": 419, "role": "forked", "op": "map", "phase": "task load", "start": 146655461908, "end": 148977147950, "bytes": 26755799}
+{"pid": 419, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 148982079099, "end": 148982471730}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 149208240412, "end": 149209415892, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 149471037152, "end": 149472259711, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 149802121166, "end": 149803692286, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 150208970736, "end": 150211036685, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 150621354657, "end": 150623246747, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 151002490331, "end": 151004612391, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 151323773553, "end": 151345773521, "generation": 1}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 148984155579, "end": 151549442693, "rows": 1000, "encode_ns": 2442861416, "build_ns": 9683407}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 151549442693, "end": 151972219235}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 152376507471, "end": 152378730991, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 152722569685, "end": 152724527995, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 153115855814, "end": 153118845034, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 153458115478, "end": 153459800088, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 153918713812, "end": 153920916352, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 151972219235, "end": 154179178312, "rows": 1000, "encode_ns": 2093381532, "build_ns": 12390507}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 154179178312, "end": 154278159574}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 154848534519, "end": 154851958889, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 155333354772, "end": 155336370411, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 155761576247, "end": 155763986227, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 156219933352, "end": 156222225332, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 156715879417, "end": 156718127877, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 154278159574, "end": 156985158909, "rows": 1000, "encode_ns": 2576712440, "build_ns": 14307835}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 156985158909, "end": 157096006830}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 157496386959, "end": 157498502269, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 157958087083, "end": 157962652613, "generation": 1}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 158408050725, "end": 158410500005, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 158777927402, "end": 158779844532, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 159217564825, "end": 159220116055, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 157096006830, "end": 159415735962, "rows": 1000, "encode_ns": 2209724968, "build_ns": 13385555}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 159415735962, "end": 159516369915}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 160047065299, "end": 160050012049, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 160409366397, "end": 160411328726, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 160737247287, "end": 160739070167, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 161078320777, "end": 161080849616, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 161486923144, "end": 161488807144, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 159516369915, "end": 161719107695, "rows": 1000, "encode_ns": 2092138123, "build_ns": 14255067}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 161719107695, "end": 161814975717}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 162314803858, "end": 162317703267, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 162696006198, "end": 162698469928, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 163133770444, "end": 163135871324, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 163503764215, "end": 163514588234, "generation": 1}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 163964858969, "end": 163967365109, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 161814975717, "end": 164307648031, "rows": 1000, "encode_ns": 2371222681, "build_ns": 15705735}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 164307648031, "end": 164412615122}
+{"pid": 419, "role": "worker", "op": "map", "phase": "gc", "start": 164910361213, "end": 164913151822, "generation": 0}
+{"pid": 419, "role": "worker", "op": "map", "phase": "batch", "start": 164412615122, "end": 165045848902, "rows": 250, "encode_ns": 601677449, "build_ns": 4674139}
+{"pid": 419, "role": "worker", "op": "map", "phase": "arrow write", "start": 165045848902, "end": 165072747620}
+{"pid": 419, "role": "worker", "op": "map", "phase": "shard", "start": 148977788850, "end": 165079953799, "rank": 11, "rows": 6250}
+{"pid": 420, "role": "forked", "op": "map", "phase": "process start", "start": 145614877209, "end": 145614877209}
+{"pid": 420, "role": "forked", "op": "map", "phase": "gc", "start": 147363816505, "end": 147417665110, "generation": 0}
+{"pid": 420, "role": "forked", "op": "map", "phase": "unpickle", "start": 146860057395, "end": 149036457245, "bytes": 26752905}
+{"pid": 420, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145624490618, "end": 146758568752, "bytes": 26755799}
+{"pid": 420, "role": "forked", "op": "map", "phase": "task load", "start": 146758568752, "end": 149036727135, "bytes": 26755799}
+{"pid": 420, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 149042414465, "end": 149042967385}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 149294493585, "end": 149296521775, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 149704927734, "end": 149706566554, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 150057026147, "end": 150058969807, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 150530554923, "end": 150532834233, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 150878098500, "end": 150879755559, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 151199901355, "end": 151201330645, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 151520910565, "end": 151544747113, "generation": 1}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 149045146525, "end": 151825802328, "rows": 1000, "encode_ns": 2648272922, "build_ns": 10722454}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 151825802328, "end": 152251170301}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 152655205790, "end": 152657344400, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 153010906983, "end": 153012726242, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 153501918135, "end": 153504455134, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 153876380665, "end": 153878459535, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 154271783415, "end": 154273894924, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 152251170301, "end": 154535835844, "rows": 1000, "encode_ns": 2176373509, "build_ns": 12103218}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 154535835844, "end": 154647042245}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 155044062194, "end": 155046411664, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 155365947979, "end": 155367578699, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 155696900783, "end": 155698929892, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 156036270256, "end": 156037958326, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 156472553354, "end": 156474867044, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 154647042245, "end": 156770619604, "rows": 1000, "encode_ns": 2014022456, "build_ns": 12331068}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 156770619604, "end": 156872831097}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 157371566609, "end": 157374607989, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 157727707901, "end": 157732258191, "generation": 1}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 158094029872, "end": 158095888043, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 158560856821, "end": 158563214271, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 158880427973, "end": 158882619073, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 156872831097, "end": 159114178673, "rows": 1000, "encode_ns": 2127107133, "build_ns": 13428838}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 159114178673, "end": 159217262245}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 159670901134, "end": 159673079724, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 160151332460, "end": 160154268019, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 160493894459, "end": 160495937349, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 160829977739, "end": 160831897548, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 161229617625, "end": 161231519505, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 159217262245, "end": 161555371568, "rows": 1000, "encode_ns": 2221228498, "build_ns": 14866151}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 161555371568, "end": 161661386470}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 162028521750, "end": 162030472790, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 162476563655, "end": 162478847995, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 162901070472, "end": 162903467582, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 163251653805, "end": 163261780665, "generation": 1}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 163714394229, "end": 163716648308, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 161661386470, "end": 164029303344, "rows": 1000, "encode_ns": 2248133786, "build_ns": 15920708}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 164029303344, "end": 164140175184}
+{"pid": 420, "role": "worker", "op": "map", "phase": "gc", "start": 164529275103, "end": 164531221963, "generation": 0}
+{"pid": 420, "role": "worker", "op": "map", "phase": "batch", "start": 164140175184, "end": 164634359625, "rows": 250, "encode_ns": 465094887, "build_ns": 4697666}
+{"pid": 420, "role": "worker", "op": "map", "phase": "arrow write", "start": 164634359625, "end": 164656588823}
+{"pid": 420, "role": "worker", "op": "map", "phase": "shard", "start": 149037385175, "end": 164662914452, "rank": 12, "rows": 6250}
+{"pid": 421, "role": "forked", "op": "map", "phase": "process start", "start": 145649434986, "end": 145649434986}
+{"pid": 421, "role": "forked", "op": "map", "phase": "gc", "start": 147466252336, "end": 147528236480, "generation": 0}
+{"pid": 421, "role": "forked", "op": "map", "phase": "unpickle", "start": 146951424839, "end": 149191978973, "bytes": 26752905}
+{"pid": 421, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145659409085, "end": 146854541995, "bytes": 26755799}
+{"pid": 421, "role": "forked", "op": "map", "phase": "task load", "start": 146854541995, "end": 149192164813, "bytes": 26755799}
+{"pid": 421, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 149196940592, "end": 149197283312}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 149458706562, "end": 149459962422, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 149701911994, "end": 149703437854, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 149986847342, "end": 149988587922, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 150298599299, "end": 150300063039, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 150538207243, "end": 150539658063, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 150823574954, "end": 150825006003, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 151118011192, "end": 151140186660, "generation": 1}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 149199004532, "end": 151363586940, "rows": 1000, "encode_ns": 2044048093, "build_ns": 8971826}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 151363586940, "end": 151713249058}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 152107908892, "end": 152110129662, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 152462874715, "end": 152464952225, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 152832959396, "end": 152835168116, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 153220327237, "end": 153222403536, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 153606259936, "end": 153608233116, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 151713249058, "end": 153837653018, "rows": 1000, "encode_ns": 2017647520, "build_ns": 11800418}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 153837653018, "end": 153949052289}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 154312855021, "end": 154315165171, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 154656141325, "end": 154657965884, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 155009952037, "end": 155012101187, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 155342836551, "end": 155344838740, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 155678865484, "end": 155680810434, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 153949052289, "end": 155868161749, "rows": 1000, "encode_ns": 1814385562, "build_ns": 11987630}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 155868161749, "end": 155950178783}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 156344400063, "end": 156346663253, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 156648566062, "end": 156652842172, "generation": 1}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 157001692368, "end": 157003664997, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 157415730365, "end": 157418019345, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 157783580687, "end": 157785427937, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 155950178783, "end": 158011013799, "rows": 1000, "encode_ns": 1958334907, "build_ns": 12363879}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 158011013799, "end": 158108008211}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 158530547734, "end": 158532946254, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 158907558541, "end": 158909845731, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 159390896374, "end": 159393308463, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 159879614210, "end": 159882342920, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 160209465354, "end": 160211198594, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 158108008211, "end": 160466483321, "rows": 1000, "encode_ns": 2244941000, "build_ns": 14782768}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 160466483321, "end": 160568585932}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 161024741871, "end": 161027174011, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 161404427361, "end": 161406431611, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 161769272271, "end": 161771155721, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 162152514420, "end": 162160932260, "generation": 1}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 162561367059, "end": 162563608748, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 160568585932, "end": 162767332343, "rows": 1000, "encode_ns": 2089900353, "build_ns": 14187951}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 162767332343, "end": 162860876096}
+{"pid": 421, "role": "worker", "op": "map", "phase": "gc", "start": 163227473497, "end": 163229432657, "generation": 0}
+{"pid": 421, "role": "worker", "op": "map", "phase": "batch", "start": 162860876096, "end": 163372279946, "rows": 250, "encode_ns": 483265603, "build_ns": 4142999}
+{"pid": 421, "role": "worker", "op": "map", "phase": "arrow write", "start": 163372279946, "end": 163395962544}
+{"pid": 421, "role": "worker", "op": "map", "phase": "shard", "start": 149192710863, "end": 163404349733, "rank": 13, "rows": 6250}
+{"pid": 422, "role": "forked", "op": "map", "phase": "process start", "start": 145684363653, "end": 145684363653}
+{"pid": 422, "role": "forked", "op": "map", "phase": "gc", "start": 147558763688, "end": 147619918512, "generation": 0}
+{"pid": 422, "role": "forked", "op": "map", "phase": "unpickle", "start": 147039795403, "end": 149132870097, "bytes": 26752905}
+{"pid": 422, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145694171782, "end": 146954114719, "bytes": 26755799}
+{"pid": 422, "role": "forked", "op": "map", "phase": "task load", "start": 146954114719, "end": 149133061037, "bytes": 26755799}
+{"pid": 422, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 149138328247, "end": 149138755457}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 149717265483, "end": 149718983213, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 150015755300, "end": 150017334060, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 150376209074, "end": 150377910524, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 150649024705, "end": 150650350185, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 150954319105, "end": 150955967744, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 151258016419, "end": 151280644967, "generation": 1}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 149140550147, "end": 151438045293, "rows": 1000, "encode_ns": 2174964782, "build_ns": 8989937}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 151438045293, "end": 151794710141}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 152186747286, "end": 152188865206, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 152557142468, "end": 152559082828, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 152918362360, "end": 152920135280, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 153300274620, "end": 153302140750, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 153669539881, "end": 153671366951, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 151794710141, "end": 153897701644, "rows": 1000, "encode_ns": 1993708240, "build_ns": 11201388}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 153897701644, "end": 154006633455}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 154430958002, "end": 154433248232, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 154838329700, "end": 154840446230, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 155219511230, "end": 155221598650, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 155588118951, "end": 155590141901, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 155944582983, "end": 155946716163, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 154006633455, "end": 156253282920, "rows": 1000, "encode_ns": 2130690517, "build_ns": 13455422}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 156253282920, "end": 156348904903}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 156792216002, "end": 156795043502, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 157250426989, "end": 157255660948, "generation": 1}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 157658938526, "end": 157661139326, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 158034757177, "end": 158036621147, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 158478948538, "end": 158481326018, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 156348904903, "end": 158728334087, "rows": 1000, "encode_ns": 2259341355, "build_ns": 14405428}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 158728334087, "end": 158827946228}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 159313579069, "end": 159316324479, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 159715124821, "end": 159717162691, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 160125591542, "end": 160127605312, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 160536380155, "end": 160538910345, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 160926077340, "end": 160928194700, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 158827946228, "end": 161225433795, "rows": 1000, "encode_ns": 2275872120, "build_ns": 15305407}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 161225433795, "end": 161332216737}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 161802657068, "end": 161805059168, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 162241840804, "end": 162244290383, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 162714579707, "end": 162717299136, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 163139156644, "end": 163149843553, "generation": 1}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 163569498710, "end": 163571558170, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 161332216737, "end": 163808718761, "rows": 1000, "encode_ns": 2351147888, "build_ns": 16325594}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 163808718761, "end": 163912148093}
+{"pid": 422, "role": "worker", "op": "map", "phase": "gc", "start": 164309790070, "end": 164312345160, "generation": 0}
+{"pid": 422, "role": "worker", "op": "map", "phase": "batch", "start": 163912148093, "end": 164462437268, "rows": 250, "encode_ns": 518316426, "build_ns": 4982368}
+{"pid": 422, "role": "worker", "op": "map", "phase": "arrow write", "start": 164462437268, "end": 164485300516}
+{"pid": 422, "role": "worker", "op": "map", "phase": "shard", "start": 149133662807, "end": 164493043406, "rank": 14, "rows": 6250}
+{"pid": 423, "role": "forked", "op": "map", "phase": "process start", "start": 145712585860, "end": 145712585860}
+{"pid": 423, "role": "forked", "op": "map", "phase": "gc", "start": 147071346761, "end": 147072493641, "generation": 0}
+{"pid": 423, "role": "forked", "op": "map", "phase": "gc", "start": 147662894728, "end": 147722076103, "generation": 0}
+{"pid": 423, "role": "forked", "op": "map", "phase": "unpickle", "start": 147130292386, "end": 149289113165, "bytes": 26752905}
+{"pid": 423, "role": "forked", "op": "map", "phase": "task wait and receive", "start": 145720993889, "end": 147047777262, "bytes": 26755799}
+{"pid": 423, "role": "forked", "op": "map", "phase": "task load", "start": 147047777262, "end": 149289464905, "bytes": 26755799}
+{"pid": 423, "role": "worker", "op": "map", "phase": "fingerprint (transform)", "start": 149294653045, "end": 149295199795}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 149550089595, "end": 149551200955, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 149835694944, "end": 149836926064, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 150273367801, "end": 150275060771, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 150565804171, "end": 150567120071, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 150833074893, "end": 150834379063, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 151169475547, "end": 151170985937, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 151425806574, "end": 151449461122, "generation": 1}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 149297167925, "end": 151609962577, "rows": 1000, "encode_ns": 2190829690, "build_ns": 9176260}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 151609962577, "end": 151971468935}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 152396905810, "end": 152399279560, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 152846705745, "end": 152849002655, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 153206629398, "end": 153208747777, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 153592775337, "end": 153594658617, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 154004392885, "end": 154006356315, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 151971468935, "end": 154186527721, "rows": 1000, "encode_ns": 2101896745, "build_ns": 11990302}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 154186527721, "end": 154289455003}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 154731628388, "end": 154733815608, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 155160325365, "end": 155162882485, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 155495405259, "end": 155497324919, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 155815286323, "end": 155816989143, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 156176293385, "end": 156178095305, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 154289455003, "end": 156581398007, "rows": 1000, "encode_ns": 2184651316, "build_ns": 12382548}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 156581398007, "end": 156690992189}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 157086403701, "end": 157088394821, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 157617416540, "end": 157621993740, "generation": 1}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 157996137680, "end": 157998591090, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 158541968303, "end": 158544741243, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 158999706472, "end": 159001817262, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 156690992189, "end": 159263986062, "rows": 1000, "encode_ns": 2449727919, "build_ns": 14777242}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 159263986062, "end": 159372640005}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 159861015751, "end": 159863664081, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 160218529943, "end": 160220640303, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 160632474906, "end": 160634745226, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 161063284308, "end": 161065325828, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 161414692310, "end": 161416755560, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 159372640005, "end": 161691735167, "rows": 1000, "encode_ns": 2200722506, "build_ns": 14495543}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 161691735167, "end": 161794535699}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 162611277195, "end": 162616165924, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 162990941435, "end": 162993265195, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 163388577534, "end": 163390810654, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 163798326242, "end": 163809907551, "generation": 1}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 164195303520, "end": 164197550230, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 161794535699, "end": 164497230646, "rows": 1000, "encode_ns": 2572914751, "build_ns": 17301709}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 164497230646, "end": 164607086877}
+{"pid": 423, "role": "worker", "op": "map", "phase": "gc", "start": 165065577150, "end": 165068186760, "generation": 0}
+{"pid": 423, "role": "worker", "op": "map", "phase": "batch", "start": 164607086877, "end": 165210058729, "rows": 250, "encode_ns": 573077339, "build_ns": 4342970}
+{"pid": 423, "role": "worker", "op": "map", "phase": "arrow write", "start": 165210058729, "end": 165237484177}
+{"pid": 423, "role": "worker", "op": "map", "phase": "shard", "start": 149290058795, "end": 165244786087, "rank": 15, "rows": 6250}
+{"pid": 427, "role": "forked", "op": "map", "phase": "process start", "start": 145776768864, "end": 145776768864}
+{"pid": 481, "role": "forked", "op": "filter", "phase": "process start", "start": 167235305724, "end": 167235305724}
+{"pid": 481, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167699172931, "end": 167705217591, "bytes": 12684}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "gc", "start": 167709622501, "end": 167721619840, "generation": 1}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167724947040, "end": 167725786260}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167797927934, "end": 167797932254}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167815142033, "end": 167815145983}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167820958543, "end": 167820962043}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167827228452, "end": 167827231362}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167836935962, "end": 167836940332}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167846807781, "end": 167846812981}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167850084441, "end": 167850088181}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167850492551, "end": 167850493551}
+{"pid": 481, "role": "worker", "op": "filter", "phase": "shard", "start": 167706048221, "end": 167881826958, "rank": 0, "rows": 6250}
+{"pid": 482, "role": "forked", "op": "filter", "phase": "process start", "start": 167260540652, "end": 167260540652}
+{"pid": 482, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167704653111, "end": 167711262861, "bytes": 12684}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "gc", "start": 167713903540, "end": 167724144120, "generation": 1}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167729573259, "end": 167730310099}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167822579443, "end": 167822585693}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167841900551, "end": 167841904671}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167850526891, "end": 167850533421}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167859278510, "end": 167859283200}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167867848839, "end": 167867853159}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167874237359, "end": 167874246179}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167878061469, "end": 167878063159}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167878409519, "end": 167878410429}
+{"pid": 482, "role": "worker", "op": "filter", "phase": "shard", "start": 167712846610, "end": 167898240877, "rank": 1, "rows": 6250}
+{"pid": 483, "role": "forked", "op": "filter", "phase": "process start", "start": 167285499491, "end": 167285499491}
+{"pid": 483, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167707842971, "end": 167713628900, "bytes": 12684}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "gc", "start": 167715809710, "end": 167727263809, "generation": 1}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167733762999, "end": 167734544159}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167807537924, "end": 167807542664}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167829234522, "end": 167829239742}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167837096452, "end": 167837101372}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167847180031, "end": 167847184161}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167855261860, "end": 167855265750}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167861785320, "end": 167861788060}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167863945660, "end": 167863947990}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167866814139, "end": 167866816210}
+{"pid": 483, "role": "worker", "op": "filter", "phase": "shard", "start": 167714542040, "end": 167880460189, "rank": 2, "rows": 6250}
+{"pid": 484, "role": "forked", "op": "filter", "phase": "process start", "start": 167309023479, "end": 167309023479}
+{"pid": 484, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167711799021, "end": 167718114640, "bytes": 12684}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "gc", "start": 167720218720, "end": 167732009399, "generation": 1}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167737266499, "end": 167738206779}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167797147155, "end": 167797151424}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167815911323, "end": 167815915243}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167824694113, "end": 167824698273}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167832377392, "end": 167832380242}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167839255081, "end": 167839257941}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167846523631, "end": 167846526981}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167851601600, "end": 167851604500}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167852017771, "end": 167852018820}
+{"pid": 484, "role": "worker", "op": "filter", "phase": "shard", "start": 167719023890, "end": 167874041759, "rank": 3, "rows": 6250}
+{"pid": 485, "role": "forked", "op": "filter", "phase": "process start", "start": 167329787717, "end": 167329787717}
+{"pid": 485, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167714916280, "end": 167720403460, "bytes": 12684}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "gc", "start": 167722054530, "end": 167733971309, "generation": 1}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167739209839, "end": 167739832728}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167824205302, "end": 167824210513}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167846179721, "end": 167846184151}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167854968710, "end": 167854972600}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167861573610, "end": 167861576100}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167867710919, "end": 167867713479}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167873176859, "end": 167873178949}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167875252459, "end": 167875254389}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167875548919, "end": 167875549779}
+{"pid": 485, "role": "worker", "op": "filter", "phase": "shard", "start": 167721207980, "end": 167889434248, "rank": 4, "rows": 6250}
+{"pid": 486, "role": "forked", "op": "filter", "phase": "process start", "start": 167356282295, "end": 167356282295}
+{"pid": 486, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167717417180, "end": 167723549370, "bytes": 12684}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "gc", "start": 167724897109, "end": 167737073789, "generation": 1}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167743791108, "end": 167744421298}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167822858333, "end": 167822863363}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167845624761, "end": 167845629031}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167858967850, "end": 167858972790}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167865437400, "end": 167865439500}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167874486429, "end": 167874490309}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167882745818, "end": 167882749948}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167894440857, "end": 167894444897}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167894926188, "end": 167894927097}
+{"pid": 486, "role": "worker", "op": "filter", "phase": "shard", "start": 167724776769, "end": 167913923796, "rank": 5, "rows": 6250}
+{"pid": 487, "role": "forked", "op": "filter", "phase": "process start", "start": 167385786413, "end": 167385786413}
+{"pid": 487, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167717501350, "end": 167723018280, "bytes": 12684}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "gc", "start": 167724626389, "end": 167735723949, "generation": 1}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167742965208, "end": 167744034018}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167814048693, "end": 167814053453}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167830813882, "end": 167830818902}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167839209812, "end": 167839214992}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167845283821, "end": 167845287851}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167857388360, "end": 167857392600}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167867528870, "end": 167867532890}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167870938269, "end": 167870941159}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167873645989, "end": 167873650399}
+{"pid": 487, "role": "worker", "op": "filter", "phase": "shard", "start": 167724412449, "end": 167900369887, "rank": 6, "rows": 6250}
+{"pid": 488, "role": "forked", "op": "filter", "phase": "process start", "start": 167415004122, "end": 167415004122}
+{"pid": 488, "role": "forked", "op": "filter", "phase": "gc", "start": 167726209380, "end": 167736644369, "generation": 1}
+{"pid": 488, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167720514140, "end": 167736777299, "bytes": 12684}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167743985578, "end": 167744785848}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167835769662, "end": 167835773882}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167852480751, "end": 167852485640}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167859217850, "end": 167859222070}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167865544759, "end": 167865547839}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167871769319, "end": 167871772809}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167881042538, "end": 167881045838}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167891547638, "end": 167891552018}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167893999017, "end": 167894003088}
+{"pid": 488, "role": "worker", "op": "filter", "phase": "shard", "start": 167737399889, "end": 167910918706, "rank": 7, "rows": 6250}
+{"pid": 489, "role": "forked", "op": "filter", "phase": "process start", "start": 167433529290, "end": 167433529290}
+{"pid": 489, "role": "forked", "op": "filter", "phase": "gc", "start": 167730366699, "end": 167739192579, "generation": 1}
+{"pid": 489, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167725035809, "end": 167739394099, "bytes": 12684}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167746311688, "end": 167747062908}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167809851823, "end": 167809855863}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167827094572, "end": 167827099562}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167833617702, "end": 167833622322}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167839799472, "end": 167839801221}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167845685581, "end": 167845687741}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167851964151, "end": 167851967240}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167855246520, "end": 167855248580}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167855600380, "end": 167855601420}
+{"pid": 489, "role": "worker", "op": "filter", "phase": "shard", "start": 167740002159, "end": 167872531989, "rank": 8, "rows": 6250}
+{"pid": 490, "role": "forked", "op": "filter", "phase": "process start", "start": 167451403289, "end": 167451403289}
+{"pid": 490, "role": "forked", "op": "filter", "phase": "gc", "start": 167730053319, "end": 167739237239, "generation": 1}
+{"pid": 490, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167724875089, "end": 167739591099, "bytes": 12684}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167746649478, "end": 167747640998}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167829750352, "end": 167829754322}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167855013600, "end": 167855020240}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167864352760, "end": 167864359860}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167872575689, "end": 167872580119}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167880738458, "end": 167880743529}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167886727748, "end": 167886731568}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167890729738, "end": 167890733218}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167891232788, "end": 167891234318}
+{"pid": 490, "role": "worker", "op": "filter", "phase": "shard", "start": 167740097508, "end": 167907395177, "rank": 9, "rows": 6250}
+{"pid": 491, "role": "forked", "op": "filter", "phase": "process start", "start": 167483824226, "end": 167483824226}
+{"pid": 491, "role": "forked", "op": "filter", "phase": "gc", "start": 167733839889, "end": 167744990058, "generation": 1}
+{"pid": 491, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167727567439, "end": 167745554878, "bytes": 12684}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167751253988, "end": 167751838588}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167871132549, "end": 167871138859}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167911249976, "end": 167911254406}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167918045726, "end": 167918050636}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167923940206, "end": 167923943415}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167931012225, "end": 167931020755}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167942826154, "end": 167942829684}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167946039034, "end": 167946041394}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167946399724, "end": 167946400714}
+{"pid": 491, "role": "worker", "op": "filter", "phase": "shard", "start": 167746424148, "end": 167951812484, "rank": 10, "rows": 6250}
+{"pid": 492, "role": "forked", "op": "filter", "phase": "process start", "start": 167501220025, "end": 167501220025}
+{"pid": 492, "role": "forked", "op": "filter", "phase": "gc", "start": 167732913919, "end": 167743045988, "generation": 1}
+{"pid": 492, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167728196159, "end": 167744031408, "bytes": 12684}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167750049168, "end": 167750942288}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167858554750, "end": 167858558610}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167894291717, "end": 167894296708}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167903976087, "end": 167903981127}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167910057916, "end": 167910060947}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167916151366, "end": 167916154766}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167928285945, "end": 167928290335}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167932977895, "end": 167932980365}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167933366345, "end": 167933367225}
+{"pid": 492, "role": "worker", "op": "filter", "phase": "shard", "start": 167744598018, "end": 167939629714, "rank": 11, "rows": 6250}
+{"pid": 493, "role": "forked", "op": "filter", "phase": "process start", "start": 167526996514, "end": 167526996514}
+{"pid": 493, "role": "forked", "op": "filter", "phase": "gc", "start": 167734238379, "end": 167743949398, "generation": 1}
+{"pid": 493, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167728828879, "end": 167744690308, "bytes": 12684}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167751231508, "end": 167752452547}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167856614480, "end": 167856618070}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167890759628, "end": 167890763428}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167896789677, "end": 167896794057}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167903431657, "end": 167903434247}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167910147987, "end": 167910150767}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167922235395, "end": 167922239975}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167928275745, "end": 167928280135}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167928853195, "end": 167928854635}
+{"pid": 493, "role": "worker", "op": "filter", "phase": "shard", "start": 167745319068, "end": 167935665505, "rank": 12, "rows": 6250}
+{"pid": 494, "role": "forked", "op": "filter", "phase": "process start", "start": 167554136532, "end": 167554136532}
+{"pid": 494, "role": "forked", "op": "filter", "phase": "gc", "start": 167737513209, "end": 167748527598, "generation": 1}
+{"pid": 494, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167733557219, "end": 167749796618, "bytes": 12684}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167755642227, "end": 167756153737}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167891367518, "end": 167891371598}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167922269266, "end": 167922272566}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167930277965, "end": 167930281215}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167936236635, "end": 167936239615}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167943959384, "end": 167943961524}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167949399454, "end": 167949402234}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167952106984, "end": 167952108793}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167952402593, "end": 167952403453}
+{"pid": 494, "role": "worker", "op": "filter", "phase": "shard", "start": 167750426928, "end": 167957662113, "rank": 13, "rows": 6250}
+{"pid": 495, "role": "forked", "op": "filter", "phase": "process start", "start": 167576900740, "end": 167576900740}
+{"pid": 495, "role": "forked", "op": "filter", "phase": "gc", "start": 167737528189, "end": 167749455748, "generation": 1}
+{"pid": 495, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167733436369, "end": 167751250918, "bytes": 12684}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167756831447, "end": 167757356947}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167869692819, "end": 167869697449}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167900834937, "end": 167900838047}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167905940377, "end": 167905943217}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167916821886, "end": 167916825796}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167924421926, "end": 167924425166}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167931395235, "end": 167931398495}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167935095255, "end": 167935097205}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167935434025, "end": 167935434915}
+{"pid": 495, "role": "worker", "op": "filter", "phase": "shard", "start": 167752522978, "end": 167941870604, "rank": 14, "rows": 6250}
+{"pid": 496, "role": "forked", "op": "filter", "phase": "process start", "start": 167597106789, "end": 167597106789}
+{"pid": 496, "role": "forked", "op": "filter", "phase": "gc", "start": 167738722379, "end": 167748946048, "generation": 1}
+{"pid": 496, "role": "forked", "op": "filter", "phase": "unpickle", "start": 167734969869, "end": 167751000798, "bytes": 12684}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "fingerprint (transform)", "start": 167756280337, "end": 167756797017}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167874691239, "end": 167874695549}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167914352926, "end": 167914356766}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167922059946, "end": 167922063706}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167934139555, "end": 167934143335}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167945736704, "end": 167945740624}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167954193323, "end": 167954196663}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167957563283, "end": 167957566153}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "arrow write", "start": 167957978713, "end": 167957979713}
+{"pid": 496, "role": "worker", "op": "filter", "phase": "shard", "start": 167751546658, "end": 167963438893, "rank": 15, "rows": 6250}
+{"pid": 500, "role": "forked", "op": "filter", "phase": "process start", "start": 167636986246, "end": 167636986246}

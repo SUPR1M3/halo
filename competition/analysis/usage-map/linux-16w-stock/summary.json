@@ -1,0 +1,15 @@
+{
+ "variant": "stock",
+ "tokenizer": "gemma-tok",
+ "num_proc": 16,
+ "clock_ns": [
+  77450613237,
+  123152051365
+ ],
+ "stage_s": 45.701,
+ "rows": 100000,
+ "tokens": 103527061,
+ "kit_content_sha256": "dae5e4493a27859e",
+ "platform": "linux",
+ "start_method": "fork"
+}

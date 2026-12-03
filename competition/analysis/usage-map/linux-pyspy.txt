@@ -1,0 +1,91 @@
+py-spy> Sampling process 50 times a second. Press Control-C to exit.
+
+[compare] scratch root /tmp/pyspy-root (from --root)
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+{
+ "repo": "HuggingFaceFW/fineweb-edu",
+ "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+ "file": "sample/10BT/000_00000.parquet",
+ "rows": 100000,
+ "columns": [
+  "id",
+  "text"
+ ],
+ "file_sha256": "6c28be092469c33d983d50786511908b4a77261e8dda3c677e8c2d04f1889bcf",
+ "text_sha256": "387c4828c71b4461d730216b73216f3bd748445a3dada02bd49e5a1d554933c5"
+}
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 18.61it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.74it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10.13it/s]
+[compare] launch log /tmp/pyspy-root/measure/gemma4-26b-a4b-tokenization-cpu16/sample/launch.log
+[compare] one launch, no warm-up, and this launch does not know whether the kernel caches are warm: the first launch in a fresh container compiles kernels inside its measured steps too, so read a second one
+[compare] gemma4-26b-a4b-tokenization-cpu16 whole sample tree in /tmp/pyspy-root/measure/gemma4-26b-a4b-tokenization-cpu16/sample
+py-spy> 1.01s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.31s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.53s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 1.84s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.33s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 2.65s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.03s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.29s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.70s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 3.96s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.41s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 4.79s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.19s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 5.69s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.12s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.32s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.58s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 6.85s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.33s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 7.72s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.04s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.18s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.53s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 8.91s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 9.30s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 9.72s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 10.12s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 10.71s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 10.97s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 11.19s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 11.73s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 12.01s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 12.46s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 12.86s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 13.06s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 13.43s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 13.73s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 14.01s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 14.34s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 14.58s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 14.83s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 14.96s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 15.15s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 15.41s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 15.84s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 16.17s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 16.35s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 16.53s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 16.81s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 17.09s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 17.62s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 17.99s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 18.24s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 18.37s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 18.59s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 18.90s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 19.16s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 19.58s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 19.89s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.23s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.47s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.66s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.76s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.76s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.65s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.84s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.93s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+py-spy> 20.93s behind in sampling, results may be inaccurate. Try reducing the sampling rate
+cp: cannot stat '/tmp/pyspy.json': No such file or directory

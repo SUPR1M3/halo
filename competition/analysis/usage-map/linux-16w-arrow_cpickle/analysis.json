@@ -1,0 +1,112 @@
+{
+ "stage_s": 33.009,
+ "variant": "arrow+cpickle",
+ "main_phases_s": {
+  "done/gc": 0.27,
+  "filter/concat": 0.01,
+  "filter/fingerprint (transform)": 0.04,
+  "filter/gc": 0.01,
+  "filter/manager start": 0.06,
+  "filter/operation": 1.05,
+  "filter/payload pickle": 0.03,
+  "filter/pool start": 0.41,
+  "filter/result collection": 0.23,
+  "filter/waiting for first result": 0.21,
+  "map/concat": 0.01,
+  "map/fingerprint": 0.62,
+  "map/manager start": 0.09,
+  "map/operation": 22.56,
+  "map/payload pickle": 0.61,
+  "map/pool start": 0.52,
+  "map/result collection": 18.53,
+  "map/task pickle": 0.11,
+  "map/task send": 1.13,
+  "map/waiting for first result": 2.57,
+  "setup/gc": 1.1,
+  "setup/sample load": 1.81,
+  "setup/tokenizer load": 7.58
+ },
+ "main_gc": {
+  "count": 40,
+  "s": 1.39
+ },
+ "operations_s": {
+  "map": 22.56,
+  "filter": 1.05
+ },
+ "before_map_s": 9.39,
+ "map_s": 22.56,
+ "workers": {
+  "busy_in_map_median": 0.8015000000000001,
+  "idle_start_s": [
+   1.35,
+   2.51
+  ],
+  "idle_inside_s": [
+   0.0,
+   0.0
+  ],
+  "idle_tail_s": [
+   0.38,
+   3.85
+  ],
+  "encode_s": [
+   12.65,
+   16.47
+  ],
+  "arrow_write_s": [
+   0.84,
+   1.06
+  ],
+  "shard_s": [
+   14.21,
+   18.34
+  ]
+ },
+ "map_worker_busy_over_clock": 0.549,
+ "task_transfer": {
+  "tasks": 16,
+  "bytes_each_mb": 25.5,
+  "pickle_s_total": 0.11,
+  "send_s_total": 1.13,
+  "first_send_to_last_send_end_s": 1.23,
+  "send_s_each": [
+   0.05,
+   0.05,
+   0.06,
+   0.06,
+   0.06,
+   0.06,
+   0.07,
+   0.07,
+   0.06,
+   0.07,
+   0.07,
+   0.08,
+   0.09,
+   0.09,
+   0.09,
+   0.09
+  ]
+ },
+ "worker_task_s": {
+  "unpickle": [
+   2.09,
+   2.42
+  ],
+  "task wait and receive": [
+   0.59,
+   1.33
+  ],
+  "task load": [
+   2.18,
+   2.5
+  ]
+ },
+ "worker_gc": {
+  "count": 545,
+  "s_total": 2.65,
+  "longest_s": 0.08
+ },
+ "synchronized_dips": []
+}
