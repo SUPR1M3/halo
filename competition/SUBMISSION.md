@@ -3,9 +3,9 @@
 <!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
 update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
 
-<!-- DRAFT, version 8. Not submitted: final_review stays false and nothing is pushed to the public fork. The result
-comes from the final run's compare.py report (run final-sft-c1c); the writeup is
-competition/analysis/gemma-sft/WRITEUP_v7.md. -->
+<!-- Version 9, submitted for final review (final_review: true). The result comes from the final run's
+compare.py report (run final-sft-c1c); the writeup is competition/analysis/gemma-sft/WRITEUP_v7.md, published as the
+Space below. -->
 
 ## Track
 
@@ -16,6 +16,9 @@ competition/analysis/gemma-sft/WRITEUP_v7.md. -->
 - Best-use tracks: modal
 - Team lead: @SUPR1M3
 - Branch of the public fork that holds the final code: submission/opt-gemma
+- Writeup: https://huggingface.co/spaces/SUPR1M3/halo-opt-gemma
+- Trajectories: https://huggingface.co/datasets/SUPR1M3/halo-opt-gemma-trajectories
+- Final review: requested (final_review: true)
 
 ## What changed and why
 
