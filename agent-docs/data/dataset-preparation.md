@@ -284,10 +284,22 @@ task sends of 25.5 MB and each worker's 2.1-2.5 s unpickle.
 A text-mode bake splits its tokenizing map by text, not rows (`balance_by` on `coordinated_map`): `datasets` gives
 each worker an equal count of rows, and a worker holding the long documents then ran up to 3.9 s after the first
 finished on a 16-worker Linux bake of Gemma 4 (Modal run 5 trace, one launch). The map instead runs over 64
-contiguous ranges per worker, each holding an equal number of characters, through the same per-row function, so the
-rows, their order and their values do not change.
+contiguous ranges per worker, each holding an equal number of characters, so the rows, their order and their values
+do not change. Each range is one batch of the text map (`build_text_batch_processor`,
+`halo/data/pipeline/text_rows.py`): a plain fast tokenizer encodes the range's documents in one Rust
+`encode_batch_fast` call, which tracks no offsets, and any tokenizer whose call path a class replaces is called per
+document. The ids are those `tokenizer(text, add_special_tokens=False, truncation=False)` gives. The batch leaves out
+the documents with no text or no ids, the rows `is_valid_example` drops, so a text-mode bake runs no filter pass; it
+reports the rejected count and refuses a split that lost every row as the filter does. The batch returns an Arrow
+table in the types `datasets` stores these columns as, `input_ids` as `list<int32>` and `attention_mask` as
+`list<int8>` on the same offsets, so `datasets` converts no Python int and writes the file the list output wrote,
+byte for byte. A normalizer that is one `Replace` of a literal string, as Gemma's `" "` to `"▁"` is, runs as
+`str.replace` before the call, with the backend's normalizer off for that call and restored after it
+(`resolve_literal_normalizer`): the Rust normalizer keeps an alignment per byte that the ids never read. It applies
+only while no added token holds either string or has `lstrip`, `rstrip` or `single_word`, since the backend matches
+added tokens on the raw text.
 
-The filter that drops a map's rejection rows (`filter_rejected_rows`, same module) reads integer-list `input_ids` and
+The filter that drops a per-row map's rejection rows (`filter_rejected_rows`, same module) reads integer-list `input_ids` and
 `attention_mask` columns as Arrow batches (`valid_token_rows`) instead of building a Python list per row; any other
 column type keeps the per-row `is_valid_example`. On the 100,000-document FineWeb-Edu sample with Gemma 4's
 tokenizer the filter falls from 7.9 s to 0.2 s at 8 workers.

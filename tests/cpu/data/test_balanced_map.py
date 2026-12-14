@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """A map balanced by text gives each worker contiguous ranges of equal text and writes what the plain map writes: the
 same rows in the same order with the same values and features, under a cache name keyed on the row function. It
-applies only to a per-row map that drops every source column."""
+applies only to a per-row or batched map that drops every source column."""
 
 import random
 
@@ -42,6 +42,12 @@ def _row_tokens(row):
     return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
 
+def _batch_tokens(batch):
+    """:func:`_row_tokens` as a batched map."""
+    rows = [_row_tokens({"text": text}) for text in batch["text"]]
+    return {key: [row[key] for row in rows] for key in ("input_ids", "attention_mask")}
+
+
 def _offset_tokens(offset: int):
     def tokens(row):
         out = _row_tokens(row)
@@ -73,13 +79,16 @@ def test_ranges_of_a_filtered_dataset_follow_its_rows_not_its_table():
 
 @pytest.mark.parametrize("num_proc", [2, 4])
 @pytest.mark.parametrize("filtered", [False, True], ids=["table", "index-mapped"])
-def test_a_balanced_map_writes_what_the_plain_map_writes(num_proc, filtered):
+@pytest.mark.parametrize(
+    ("fn", "batched"), [(_row_tokens, {}), (_batch_tokens, {"batched": True})], ids=["row", "batch"]
+)
+def test_a_balanced_map_writes_what_the_plain_map_writes(num_proc, filtered, fn, batched):
     rows = _uneven_texts()
     if filtered:
         rows = rows.select(range(0, len(rows), 3))
     plain = coordinated_map(rows, _row_tokens, desc="plain", num_proc=1, remove_columns=rows.column_names)
     balanced = coordinated_map(
-        rows, _row_tokens, desc="balanced", num_proc=num_proc, balance_by="text", remove_columns=rows.column_names
+        rows, fn, desc="balanced", num_proc=num_proc, balance_by="text", remove_columns=rows.column_names, **batched
     )
     assert balanced.features == plain.features
     assert balanced.with_format("arrow")[:] == plain.with_format("arrow")[:]
@@ -99,11 +108,17 @@ def test_the_cache_name_follows_the_row_function():
 
 def test_a_balanced_map_refuses_other_map_arguments():
     rows = _uneven_texts(count=50)
-    with pytest.raises(ValueError, match="balances only a per-row map that drops every source column"):
+    with pytest.raises(ValueError, match="balances only a map that drops every source column"):
         coordinated_map(rows, _row_tokens, num_proc=2, balance_by="text", remove_columns=["text"])
-    with pytest.raises(ValueError, match="balances only a per-row map"):
+    with pytest.raises(ValueError, match="balances only a map"):
         coordinated_map(
-            rows, _row_tokens, num_proc=2, balance_by="text", remove_columns=rows.column_names, batched=False
+            rows,
+            _batch_tokens,
+            num_proc=2,
+            balance_by="text",
+            remove_columns=rows.column_names,
+            batched=True,
+            batch_size=8,
         )
 
 

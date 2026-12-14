@@ -28,7 +28,7 @@ from halo.data.pipeline.map_callable_pickler import (
     load_inherited_map_callable,
     pickle_map_callable,
 )
-from halo.data.pipeline.text_rows import build_text_row_processor
+from halo.data.pipeline.text_rows import build_text_batch_processor
 from tests.common.models import GEMMA4_26B_A4B
 from tests.common.tokenizers import load_cached_tokenizer
 
@@ -141,7 +141,12 @@ def test_a_pool_not_started_by_fork_gets_no_key(monkeypatch, start_method):
 
 def _map_ids(tokenizer, num_proc):
     mapped = coordinated_map(
-        _TEXTS, build_text_row_processor(tokenizer, 64), desc="words", num_proc=num_proc, remove_columns=["text"]
+        _TEXTS,
+        build_text_batch_processor(tokenizer, 64),
+        desc="words",
+        num_proc=num_proc,
+        remove_columns=["text"],
+        batched=True,
     )
     return mapped["input_ids"][:], mapped._fingerprint, getattr(mapped, CACHE_KEY_ATTR)
 
@@ -175,15 +180,15 @@ _SPAWNED = textwrap.dedent(
     from tokenizers import Tokenizer, models, pre_tokenizers
     from transformers import PreTrainedTokenizerFast
     from halo.data.pipeline.coordinated_map import coordinated_map
-    from halo.data.pipeline.text_rows import build_text_row_processor
+    from halo.data.pipeline.text_rows import build_text_batch_processor
 
     if __name__ == "__main__":
         backend = Tokenizer(models.WordLevel({"<unk>": 0, "a": 1, "b": 2, "c": 3}, unk_token="<unk>"))
         backend.pre_tokenizer = pre_tokenizers.Whitespace()
         tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="<unk>", eos_token="<unk>")
         rows = Dataset.from_dict({"text": ["a b c", "c b a a", "b"] * 4})
-        mapped = coordinated_map(rows, build_text_row_processor(tokenizer, 64), desc="spawned", num_proc=2,
-                                 remove_columns=["text"])
+        mapped = coordinated_map(rows, build_text_batch_processor(tokenizer, 64), desc="spawned", num_proc=2,
+                                 remove_columns=["text"], batched=True)
         print(json.dumps({"method": multiprocess.get_start_method(), "ids": mapped["input_ids"][:]}))
     """
 )
@@ -208,18 +213,18 @@ _LAUNCH = textwrap.dedent(
     from multiprocess.reduction import ForkingPickler
     from halo.data.pipeline.coordinated_map import coordinated_map
     from halo.data.pipeline.map_callable_pickler import pickle_map_callable
-    from halo.data.pipeline.text_rows import build_text_row_processor
+    from halo.data.pipeline.text_rows import build_text_batch_processor
     from tests.common.tokenizers import load_cached_tokenizer
 
     tokenizer = load_cached_tokenizer(sys.argv[1])
-    process_row = build_text_row_processor(tokenizer, 4096, truncate=False)
-    payload = pickle_map_callable(process_row)
+    process_batch = build_text_batch_processor(tokenizer, 4096, truncate=False)
+    payload = pickle_map_callable(process_batch)
     rows = Dataset.from_dict({"text": ["Hello world.", "def f(x):\\n    return x", "  ▁ spaced  out "]})
-    mapped = coordinated_map(rows, process_row, desc="launch", num_proc=2, remove_columns=["text"])
+    mapped = coordinated_map(rows, process_batch, desc="launch", num_proc=2, remove_columns=["text"], batched=True)
     print(json.dumps({
         "payload": hashlib.sha256(payload).hexdigest(),
         "fingerprint": mapped._fingerprint,
-        "rebuilt": ForkingPickler.loads(payload)({"text": "Hello world."})["input_ids"],
+        "rebuilt": ForkingPickler.loads(payload)({"text": ["Hello world."]})["input_ids"][0].as_py(),
         "ids": [list(ids) for ids in mapped["input_ids"]],
     }))
     """

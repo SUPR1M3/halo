@@ -1,0 +1,9 @@
+step commits: s0=adc4c56d, s1=2b09db84
+| point | step | median tok/s/GPU | vs previous | noise | verdict | peak alloc GiB | peak reserved GiB | step-1 loss | same batches as s0 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1024x8 | s0 | 13984.7 (3) |  |  | base | 154.27 | 167.48 | 7.065040 | True |
+| 1024x8 | s1 | 17533.5 (3) | 1.2538 | 3.6% | faster | 154.24 | 167.85 | 7.065040 | True |
+| 2048x4 | s0 | 15106.6 (3) |  |  | base | 158.08 | 171.82 | 7.024626 | True |
+| 2048x4 | s1 | 16402.5 (3) | 1.0858 | 4.1% | faster | 158.03 | 171.68 | 7.024626 | True |
+| 4096x2 | s0 | 15418.2 (3) |  |  | base | 151.23 | 165.24 | 6.824157 | True |
+| 4096x2 | s1 | 15748.3 (3) | 1.0214 | 3.2% | within noise | 151.18 | 165.01 | 6.824157 | True |

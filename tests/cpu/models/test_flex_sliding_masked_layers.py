@@ -493,5 +493,106 @@ def test_the_varlen_path_takes_only_wide_head_self_attention():
     assert not serves(q, k, mask[:1])
 
 
+def _reference_attention(q, k, v, allowed):
+    """Masked softmax attention with masked scores at the dtype minimum, the KV heads repeated per query group."""
+    group = q.shape[1] // k.shape[1]
+    scores = q @ k.repeat_interleave(group, 1).transpose(-1, -2)
+    scores = scores.masked_fill(~allowed, torch.finfo(scores.dtype).min)
+    return (torch.softmax(scores, -1) @ v.repeat_interleave(group, 1)).transpose(1, 2)
+
+
+def test_causal_chunks_span_the_keys_each_chunk_attends():
+    seq = 400
+    mask = _batch(_documents([300, 100]), _documents([200, 100], pad=100))
+    chunks = sdpa_flex_sliding.causal_chunks(mask, seq, 128)
+    # The first row's first document runs to key 299, so every chunk below 384 starts at key 0; the last chunk's queries
+    # sit in documents from 300 on (the second row's are padding, which attends nothing).
+    assert chunks == [(0, 128, 0, 128), (128, 256, 0, 256), (256, 384, 0, 384), (384, 400, 300, 400)]
+    assert sdpa_flex_sliding.causal_chunks(mask, seq, 128) is chunks  # cached on the mask
+    assert sdpa_flex_sliding.causal_chunks(None, seq, 128) == [
+        (0, 128, 0, 128),
+        (128, 256, 0, 256),
+        (256, 384, 0, 384),
+        (384, 400, 0, 400),
+    ]
+    padded_only = _batch(_documents([100], pad=300))
+    assert sdpa_flex_sliding.causal_chunks(padded_only, seq, 128)[1:] == [
+        (128, 256, 0, 0),
+        (256, 384, 0, 0),
+        (384, 400, 0, 0),
+    ]  # nothing attended: an empty key span
+
+
+@pytest.mark.parametrize(
+    ("mask", "bounded"),
+    [
+        (_window([300, 100], 64), True),
+        (_hole([300, 100], 250, 3), True),
+        (
+            _bidirectional_span([300, 100], slice(120, 140)),
+            False,
+        ),  # a query of the first chunk attends one of the next
+        (_bidirectional_span([300, 100], slice(10, 20)), True),  # within one chunk
+    ],
+    ids=["window", "hole", "span-across-chunks", "span-in-a-chunk"],
+)
+def test_a_query_attending_past_its_chunk_has_no_chunks(mask, bounded):
+    assert (sdpa_flex_sliding.causal_chunks(mask[None, None], mask.shape[0], 128) is not None) is bounded
+
+
+@pytest.mark.parametrize("masked", [False, True], ids=["causal", "padded-and-packed"])
+def test_chunked_attention_matches_masked_softmax_in_fp64(masked):
+    """Exact in fp64 over several chunks, a scale and two query heads per KV head; padded queries, which attend nothing,
+    are left out, as no loss reads them."""
+    seq, heads, kv_heads, dim, scale = 300, 4, 2, 16, 0.3
+    generator = torch.Generator().manual_seed(0)
+    q, k, v = (
+        torch.randn(2, n, seq, dim, dtype=torch.float64, generator=generator) for n in (heads, kv_heads, kv_heads)
+    )
+    if masked:
+        mask = _batch(_documents([150, 100, 50]), _documents([200], pad=100))
+    else:
+        mask = torch.ones(seq, seq, dtype=torch.bool).tril().expand(2, 1, seq, seq)
+    live = mask.any(dim=-1).transpose(1, 2)[..., None]  # [B, S, 1, 1]
+    grad = torch.randn(2, seq, heads, dim, dtype=torch.float64, generator=generator) * live
+    inputs = [t.clone().requires_grad_() for t in (q, k, v)]
+    with patch.object(sdpa_flex_sliding, "CHUNKED_SCORE_BYTES", 1):
+        out = sdpa_flex_sliding._chunked_causal_attention(*inputs, mask if masked else None, scale)
+    out.backward(grad)
+    refs = [t.clone().requires_grad_() for t in (q, k, v)]
+    expected = _reference_attention(refs[0] * scale, refs[1], refs[2], mask)
+    expected.backward(grad)
+    torch.testing.assert_close(out * live, expected * live, rtol=1e-10, atol=1e-10)
+    for got, want in zip(inputs, refs, strict=True):
+        torch.testing.assert_close(got.grad, want.grad, rtol=1e-10, atol=1e-10)
+
+
+def test_a_query_with_no_allowed_key_attends_nothing():
+    """A left-padded row's padded queries allow no key: their output and every gradient through them are zero, while
+    the real queries match masked softmax exactly."""
+    seq, heads, kv_heads, dim, pad = 300, 4, 2, 16, 140
+    generator = torch.Generator().manual_seed(1)
+    q, k, v = (
+        torch.randn(1, n, seq, dim, dtype=torch.float64, generator=generator) for n in (heads, kv_heads, kv_heads)
+    )
+    positions = torch.arange(seq)
+    real = positions >= pad
+    mask = ((positions[None] <= positions[:, None]) & real[:, None] & real[None])[None, None]
+    grad = torch.randn(1, seq, heads, dim, dtype=torch.float64, generator=generator)
+    inputs = [t.clone().requires_grad_() for t in (q, k, v)]
+    with patch.object(sdpa_flex_sliding, "CHUNKED_SCORE_BYTES", 1):
+        out = sdpa_flex_sliding._chunked_causal_attention(*inputs, mask, 1.0)
+    out.backward(grad)
+    assert out[:, ~real].abs().max() == 0, "a padded query must attend nothing"
+    assert inputs[1].grad[:, :, ~real].abs().max() == 0 and inputs[2].grad[:, :, ~real].abs().max() == 0
+    live = real[None, :, None, None]
+    refs = [t.clone().requires_grad_() for t in (q, k, v)]
+    expected = _reference_attention(*refs, mask)
+    (expected * live).backward(grad)
+    torch.testing.assert_close(out * live, expected * live, rtol=1e-10, atol=1e-10)
+    for got, want in zip(inputs, refs, strict=True):
+        torch.testing.assert_close(got.grad, want.grad, rtol=1e-10, atol=1e-10)
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

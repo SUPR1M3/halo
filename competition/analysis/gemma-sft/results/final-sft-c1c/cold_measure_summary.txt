@@ -1,0 +1,7 @@
+[compare] scratch root /tmp/cold/root/reference (from HALO_DATA_ROOT)
+[data] gemma4-26b-a4b-sft-ep2 seq 8192: 2 data-parallel ranks, sha256 6a6ef723229c51c850081864fe157b959d47be0b0acc2bcd4cee7a486ff995ac
+[compare] launch log /tmp/cold/root/reference/measure/gemma4-26b-a4b-sft-ep2/8192x1/launch.log
+[compare] one launch, no warm-up, and this launch does not know whether the kernel caches are warm: the first launch in a fresh container compiles kernels inside its measured steps too, so read a second one
+[compare] gemma4-26b-a4b-sft-ep2 seq 8k, batch 1 tree in /tmp/cold/root/reference/measure/gemma4-26b-a4b-sft-ep2/8192x1
+REFERENCE_RESULT {"row":"gemma4-26b-a4b-sft-ep2","point":"8192x1","unit":"tokens/s/GPU","rate":13592.60513936431,"seconds":107.8,"peak_mem_allocated_gib":151.16356992721558,"peak_mem_reserved_gib":165.171875,"time_to_first_step_s":85.27365732192993,"time_to_window_s":87.82838249206543,"batch_digests_sha256":"b3f36e6d7f3421cb19927ed70fe47dfc024d5553fe792a6103ce809464417917","step1_loss":6.695574760437012,"last_step":25,"last_loss":1.0083484649658203,"world_size":2,"gpu_name":"NVIDIA B200","data_sha256":{"8192":"6a6ef723229c51c850081864fe157b959d47be0b0acc2bcd4cee7a486ff995ac"},"kit":{"scripts/b
+cold wall seconds: 201 exit 0

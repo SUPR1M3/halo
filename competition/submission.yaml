@@ -31,10 +31,10 @@ track: "opt-gemma"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Gemma 4 tokenize stage: Arrow rejection filter, C-pickled and fork-inherited map callables, text-balanced shards"
+title: "Gemma 4 SFT step: chunked matmul attention for the global layers past SDPA's matmul budget"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Halo's tokenize stage (tokenize_dataset) left its map workers idle for much of the clock: the main process pickled the captured tokenizer with dill and sent every worker a copy to unpickle, shards of equal rows ended at different times, and the rejected-row filter turned every row's token ids into Python lists. Four changes in halo/data/pipeline/ keep ids and batch digests identical: the rejection filter reads Arrow batches (filter_rejected_rows); a map's captured objects are C-pickled (pickle_map_callable); a fork-started pool's workers look the callable up in a table they inherit (held_for_forked_workers); and the tokenizing map is split into ranges of equal text (balance_by). All four are model-agnostic."
+description: "In Halo's flex-sliding attention for Gemma 4, a global layer (head_dim 512, 16 query and 2 KV heads) whose fp32 score matrix would pass the matmul budget (batch x 16 heads x seq^2 x 6 bytes over 2 GiB: 4k at batch 2 and above, 8k and longer) fell back to SDPA's mem-efficient kernel, which is slow at head_dim 512: at 8k x 1 it was about 42% of the GPU's busy time. Those layers now run chunked matmul attention (sdpa_flex_sliding.py): query chunks of 128 MiB of fp32 scores, weights taken relative to each row's peak and normalized after the value GEMM, the log-sum-exp kept for a closed-form backward that recomputes each chunk's weights. Against an fp64 reference its error is at or below SDPA's (output 1.01x, dq 0.97x, dk 0.93x, dv 0.77x), its transient memory stays below SDPA's, and peak memory falls at the points it runs. The default path, no config key; it changes only the layers past the budget, so shorter rows run as before. Every kit check passes on every repeat."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-sft-ep2 --point 8192x1"       # ONE command that reproduces your result
+  config: "scripts/benchmarks/reference/configs/gemma4-26b-a4b-sft-ep2.yaml"        # path of the configuration it uses, if any
+  gpus: 2           # GPUs it needs, 1 to 8, on one node
+  hardware: "B200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 3.4     # how long the command takes on that hardware. Measured with the kernel compile caches warm (see notes)
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,24 +68,68 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
-  unit: text-tokens/s
-  repeats: 5
-  seed: null
-  baseline: 2871499.9
-  value: 5281284.3
-  conditions: 'reference row gemma4-26b-a4b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
-    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved
-    repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.8392 (+83.92%): the geometric mean of the speedups
-    of the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every
-    repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the
-    head''s warm-up launch: whole sample 63.7/47.4, 49.6. Seconds the head''s median saves in the clock and from launch to
-    exit: whole sample 16.4/16.3. The head''s warm-up launch in the clock over its measured median: whole sample 1.03. CPU
-    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.60/0.68 by process tree, -/- by cgroup.'
+  metric: tokens per second per GPU, geometric mean over the reference row's points
+  unit: tokens/s/GPU
+  repeats: 3
+  seed: 42
+  baseline: 10042.5
+  value: 10811.6
+  conditions: 'reference row gemma4-26b-a4b-sft-ep2 (scripts/benchmarks/reference/rows.yaml), 25 steps, one discarded warm-up
+    launch per side, 3 interleaved repeats per side, base db5cca3f2f529557a50dc9c76d116469dfbbdb32, gain 1.0766 (+7.66%):
+    the geometric mean of the speedups of the 7 points both sides fit, a point within noise counted as 1.0 (seq 1k, batch
+    1; seq 1k, largest batch that fits (8); seq 2k, batch 1; seq 2k, largest batch that fits (4); seq 4k, batch 1). Not measured:
+    seq 16k, batch 1 does not fit on the base and head; seq 16k, largest batch that fits (1) does not fit on the base and
+    head; seq 32k, batch 1 does not fit on the base and head; seq 32k, largest batch that fits (1) does not fit on the base
+    and head. Checks passed on every repeat: finite_loss, batch_digests, order, data, step1_loss, loss_band, loss_mean. Peak
+    allocated GiB, base/head: seq 1k, batch 1 101.8/101.8; seq 1k, largest batch that fits (8) 154.6/154.6; seq 2k, batch
+    1 101.9/101.9; seq 2k, largest batch that fits (4) 158.1/158.1; seq 4k, batch 1 121.9/121.9; seq 4k, largest batch that
+    fits (2) 151.7/151.3; seq 8k, batch 1 151.6/151.1; seq 8k, largest batch that fits (1) 151.6/151.1; seq 16k, batch 1 -/-;
+    seq 16k, largest batch that fits (1) -/-; seq 32k, batch 1 -/-; seq 32k, largest batch that fits (1) -/-. Median seconds
+    from launch to the end of step 1, base/head: seq 1k, batch 1 43.7/43.4; seq 1k, largest batch that fits (8) 42.7/42.9;
+    seq 2k, batch 1 40.0/42.2; seq 2k, largest batch that fits (4) 43.9/43.2; seq 4k, batch 1 43.9/44.5; seq 4k, largest batch
+    that fits (2) 42.7/44.3; seq 8k, batch 1 45.4/45.4; seq 8k, largest batch that fits (1) 45.4/45.4; seq 16k, batch 1 -/-;
+    seq 16k, largest batch that fits (1) -/-; seq 32k, batch 1 -/-; seq 32k, largest batch that fits (1) -/-. Median seconds
+    from launch to the start of the measured window, base/head: seq 1k, batch 1 44.7/44.4; seq 1k, largest batch that fits
+    (8) 45.1/45.3; seq 2k, batch 1 41.0/43.3; seq 2k, largest batch that fits (4) 46.2/45.6; seq 4k, batch 1 46.1/46.1; seq
+    4k, largest batch that fits (2) 45.5/46.6; seq 8k, batch 1 48.8/47.9; seq 8k, largest batch that fits (1) 48.8/47.9; seq
+    16k, batch 1 -/-; seq 16k, largest batch that fits (1) -/-; seq 32k, batch 1 -/-; seq 32k, largest batch that fits (1)
+    -/-. Step-1 gradient norm, the base''s median and range and the head''s median, printed and not judged: seq 1k, batch
+    1 830.6 (821.5 to 852.4)/815.5; seq 1k, largest batch that fits (8) 598.1 (598.1 to 598.1)/598.1; seq 2k, batch 1 410.3
+    (410.3 to 410.3)/410.3; seq 2k, largest batch that fits (4) 453.9 (453.9 to 453.9)/453.9; seq 4k, batch 1 291.3 (291.3
+    to 291.3)/291.3; seq 4k, largest batch that fits (2) 1,350.8 (1,312.7 to 1,371.6)/923.1; seq 8k, batch 1 337.1 (336.7
+    to 337.4)/648.5; seq 8k, largest batch that fits (1) 337.1 (336.7 to 337.4)/648.5; seq 16k, batch 1 - (- to -)/-; seq
+    16k, largest batch that fits (1) - (- to -)/-; seq 32k, batch 1 - (- to -)/-; seq 32k, largest batch that fits (1) - (-
+    to -)/-. The update record, printed and not judged: the fewest parameters an optimizer step ran over while they held a
+    gradient, base/head, and whether every repeat''s optimizer steps matched the first base repeat''s: seq 1k, batch 1 627/627,
+    as the first base repeat; seq 1k, largest batch that fits (8) 627/627, as the first base repeat; seq 2k, batch 1 627/627,
+    as the first base repeat; seq 2k, largest batch that fits (4) 627/627, as the first base repeat; seq 4k, batch 1 627/627,
+    as the first base repeat; seq 4k, largest batch that fits (2) 627/627, as the first base repeat; seq 8k, batch 1 627/627,
+    as the first base repeat; seq 8k, largest batch that fits (1) 627/627, as the first base repeat.'
   points:
-  - label: whole sample
-    baseline: 2871499.9
-    value: 5281284.3
+  - label: seq 1k, batch 1
+    baseline: 4404.6
+    value: 4389.3
+  - label: seq 1k, largest batch that fits (8)
+    baseline: 13665.0
+    value: 13742.3
+  - label: seq 2k, batch 1
+    baseline: 8386.7
+    value: 8197.8
+  - label: seq 2k, largest batch that fits (4)
+    baseline: 15193.2
+    value: 15197.4
+  - label: seq 4k, batch 1
+    baseline: 11304.2
+    value: 11371.9
+  - label: seq 4k, largest batch that fits (2)
+    baseline: 12116.2
+    value: 14674.1
+  - label: seq 8k, batch 1
+    baseline: 9807.1
+    value: 13573.2
+  - label: seq 8k, largest batch that fits (1)
+    baseline: 9807.1
+    value: 13573.2
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -95,12 +139,12 @@ optimization:
   # A reference row gives it (README, "Measuring an optimization").
   # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
   # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
-  category: "tokenization"
+  category: "sft-step-time"
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
+  dataset: "HuggingFaceH4/ultrachat_200k"
+  subset: "train_sft"
+  dataset_reason: "The reference row gemma4-26b-a4b-sft-ep2 pins UltraChat 200k (train_sft, revision 8049631c) as its SFT data; FineWeb has no chat turns for an SFT step."
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
@@ -126,7 +170,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: 11 CPU-container runs (32 CPUs, 64 GiB) from the public Halo image ran every reference-kit measurement, base against head, the per-idea ablations, the Linux trace and the in-image tests; $14.45 in all, job in competition/analysis/gemma-tokenization/modal_bench.py. Details in the writeup's Platforms used section."          # which partner platforms you used, and for what
+  used: "Modal: the SFT main row ran on Modal's 2x B200 containers from the public Halo image: the profiles that found the global layers' attention, the op-level probes, the screens, the gates (CPU tests on CPU containers) and the full-row final run with compare.py, about $74 in all (job in competition/analysis/gemma-sft/modal_sft.py). The data-processing and tokenization rows ran on 18 CPU-container runs (32 CPUs, 64 GiB), $26.98, job in competition/analysis/gemma-tokenization/modal_bench.py. Details in the writeup's Platforms used section."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -161,11 +205,11 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/analysis/gemma-tokenization/results/run6/gemma4-26b-a4b-tokenization-cpu16/result.json", "competition/analysis/gemma-tokenization/results/run6/gemma4-26b-a4b-data-processing-cpu16/result.json"]       # paths with logs, traces or profiles
+artifacts: ["competition/analysis/gemma-sft/results/final-sft-c1c/result.json", "competition/analysis/gemma-sft/results/final-sft-c1c/report.txt", "competition/analysis/gemma-sft/results/final-sft-c1c/cold_measure_summary.txt", "competition/analysis/gemma-tokenization/results/final-eplusi-2/gemma4-26b-a4b-data-processing-cpu16/result.json", "competition/analysis/gemma-tokenization/results/final-eplusi-2/gemma4-26b-a4b-tokenization-cpu16/result.json", "competition/analysis/gemma-tokenization/results/final-eplusi-2/gpt-oss-20b-tokenization-cpu16/result.json", "competition/analysis/gemma-tokenization/results/final-eplusi-2/qwen3-4b-data-processing-cpu16/result.json", "competition/analysis/gemma-tokenization/results/final-eplusi-2/qwen3-4b-tokenization-cpu16/result.json"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "Main row: gemma4-26b-a4b-sft-ep2. The same branch also carries the data-processing work (fork-inherited, C-pickled map callables, text-balanced batched encode written as Arrow, literal normalizer), measured as extra rows on CPU: gemma4-26b-a4b-data-processing-cpu16 +130.9%, with the other 4 CPU rows in the artifacts (final-eplusi-2). Its code is unchanged here: git diff final/e-plus-i final/sft-c1 -- halo touches only halo/models/attention/sdpa_flex_sliding.py. run.minutes is one cold measure of run.command on 2x B200 on Modal from an empty scratch root and HF cache, the model download and the data build included: 201 s. The container's kernel compile caches were warm from the final run, so a first launch in a fresh container may take longer."           # free form: anything else the judges should know
+limitations: "Gains only where a global layer passes the matmul budget: on 2x B200 that is 4k x 2 (1.211x) and 8k x 1 (1.384x); 1k, 2k and 4k x 1 run the same path as the base and sit within noise. 16k and 32k do not fit on 2x B200 for base or head, so they are unmeasured here; on a GPU where they fit (B300) the chunked path runs there too; its chunk holds about 128 MiB of scores and at least one 128-query tile (about 256 MiB at 32k), but no run here measured those points. Accuracy: the error against fp64 is at or below SDPA's per op; the step-1 loss differs from base by about 0.1% at 4k x 2 and 1e-4 at 8k x 1, and the loss over 25 steps sits as near an fp32 reference as the base does. run.minutes depends on the download speed from the Hub."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "google/gemma-4-26B-A4B-it", reference_row: "gemma4-26b-a4b-tokenization-cpu16"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "google/gemma-4-26B-A4B-it", reference_row: "gemma4-26b-a4b-sft-ep2"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

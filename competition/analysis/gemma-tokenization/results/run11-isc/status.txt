@@ -1,0 +1,13 @@
+clone	exit 0
+host	exit 0
+hf_download	exit 0
+ruff_at_56b1031c	exit 0
+gate_at_56b1031c	exit 0
+compare_run_i	exit 0
+compare_report_i	exit 0
+compare_run_s	exit 0
+compare_report_s	exit 0
+compare_run_c	exit 0
+compare_report_c	exit 0
+ruff	exit 0
+hf_download	exit 0

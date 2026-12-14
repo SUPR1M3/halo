@@ -1,0 +1,25 @@
+gemma4-26b-a4b-tokenization-cpu16: base 8ce8cb21b3cb, head e1e92e00449b
+CPU only: 16 map workers on CPUs 0-15
+point                   base text-tokens/s  head text-tokens/s  speedup  checks
+whole sample                   7,062,656.9         7,143,382.8    1.000  inputs ok, batch_digests ok, cold_launches ok, whole_launch ok (within noise)
+gain (geometric mean over 1 of 1 points): 1.000 (+0.0%, 0 points outside noise)
+
+result:
+  metric: text-tokens per second over the whole pinned text sample, on 16 pinned CPUs
+  unit: text-tokens/s
+  repeats: 5
+  baseline: 7062656.9
+  value: 7062656.9
+  conditions: 'reference row gemma4-26b-a4b-tokenization-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map
+    workers on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved
+    repeats per side, base 8ce8cb21b3cbeb967af673897cd12863f7ab915a, gain 1.0000 (+0.00%): the geometric mean of the speedups
+    of the 1 points both sides fit, a point within noise counted as 1.0 (whole sample). Not measured: none. Checks passed
+    on every repeat: inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head
+    and the head''s warm-up launch: whole sample 48.7/44.5, 40.1. Seconds the head''s median saves in the clock and from launch
+    to exit: whole sample 0.2/4.2. The head''s warm-up launch in the clock over its measured median: whole sample 0.93. CPU
+    seconds in the clock per pinned CPU and second, the median base/head: whole sample 0.62/0.58 by process tree, -/- by cgroup.'
+  points:
+  - label: whole sample
+    baseline: 7062656.9
+    value: 7143382.8
+

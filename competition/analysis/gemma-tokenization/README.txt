@@ -23,3 +23,23 @@ gigatoken_check.py DIR   gigatoken 0.9.0 (Halo's optional backend) on Gemma 4: 0
                      takes 0.65-0.73 s. Built from a tokenizer carrying the split it raises "Unsupported
                      pre_tokenizer type for SentencePiece tokenizers: Sequence", so the split is installed only
                      under tokenizer_backend hf. The row's config sets tokenizer_backend: hf.
+
+The serial part of the clock and idea E, single process on the Mac (HALO_TREE names the checkout whose halo/ runs;
+HF_DATASETS_CACHE a fresh directory per process; TOKENIZERS_PARALLELISM=false):
+serial_profile.py MODE ...   load_tokenizer, load_input_dataset, the Parquet read and the map's cache key, one part
+                     per fresh process; loads halo.* by path with the torch-bound modules stubbed (HaloFinder)
+arrow_out.py VARIANT TOKDIR PARQUET OUTDIR   one worker's share (the first 64 of 16 x 64 balanced ranges) through
+                     _map_ranges: map, encode and after-encode seconds, the kit's digest and the file's sha256
+                     results/idea-e/timing_stage1.jsonl, timing_finished_code.jsonl
+e_verify.py TOKDIR PARQUET OUTDIR ROWS   the text map's written file, balanced and plain, truncation on and off,
+                     max_length 64 and 4096; run once per tree and compare: results/idea-e/byte_identity_24_cases.jsonl
+e_shim.py            pytest plugin: CPU tests of the text map on the Mac without torch, release tokenizers from the
+                     rows' tokenizer files (E_TOKDATA); run with -p e_shim --noconftest, PYTHONPATH=this folder
+encode_ideas.py VARIANT TOKDIR PARQUET OUTDIR [all]   one worker's share, or with "all" the whole sample, through
+                     text_rows' encode at HALO_TREE; variant stock runs that tree's own path:
+                     results/encode-ideas/whole_sample_ids_by_commit.jsonl
+keep_rule.py RESULTS_DIR LABEL...   the screening keep rule for each point of a run (results/run11-isc)
+map_tail.py RESULTS_DIR LABEL...   the map's time, half-done time and last 5%/10% of ranges per launch, from the
+                     launch logs' tqdm bar (results/run11-isc/map_tail.txt)
+worker_shares.py TOKDIR PARQUET   each of the 16 workers' shares timed in one process at HALO_TREE
+                     (results/run11-isc/worker-shares/)

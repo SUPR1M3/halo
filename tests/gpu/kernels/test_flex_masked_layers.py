@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """The flex-sliding attention on every masked causal layer: Step-3.7's full layers on FlexAttention, and Gemma 4's
-head_dim-512 global layers past the matmul budget on the per-document kernel. Outputs stay within SDPA's error against
-fp64, documents stay bitwise isolated, and nothing compiles after the warm-up.
+head_dim-512 global layers past the matmul budget on the per-document kernel or chunked matmul attention. Outputs stay
+within SDPA's error against fp64, documents stay bitwise isolated, and nothing compiles after the warm-up.
 """
 
 from unittest.mock import patch
@@ -244,25 +244,33 @@ def _gemma4(attn: str) -> Gemma4ForCausalLM:
     return Gemma4ForCausalLM(config).cuda()
 
 
-def test_gemma4_packed_globals_match_sdpa(batch: dict, varlen_calls: int):
-    """Past the matmul budget (patched to 0) the global layers run the per-document kernel, ``varlen_calls`` times, and
-    match SDPA, both on the mem-efficient kernel as the Gemma 4 loader pins it."""
+def test_gemma4_packed_globals_match_sdpa(batch: dict, varlen_calls: int, chunked_calls: int = 0):
+    """Past the matmul budget (patched to 0) the global layers run the per-document kernel ``varlen_calls`` times and
+    chunked matmul attention ``chunked_calls`` times, and match SDPA on the mem-efficient kernel the Gemma 4 loader
+    pins."""
     patch_sdpa_for_wide_heads()
     name = register_flex_sliding_attention()
     torch.manual_seed(0)
     reference = _gemma4("sdpa").float()
     candidate = _gemma4(name).float()
     candidate.load_state_dict(reference.state_dict())
-    calls = []
+    calls, chunked = [], []
     varlen = _counting(sdpa_flex_sliding._VarlenCausalAttention.apply, calls)
     with (
         patch.object(sdpa_flex_sliding, "MATMUL_GLOBAL_BUDGET_BYTES", 0),
+        patch.object(sdpa_flex_sliding, "CHUNKED_SCORE_BYTES", 1),  # a chunk per tile
         patch.object(sdpa_flex_sliding, "_compiled_flex", flex_attention),
         patch.object(sdpa_flex_sliding._VarlenCausalAttention, "apply", varlen),
+        patch.object(
+            sdpa_flex_sliding._ChunkedCausalAttention,
+            "apply",
+            _counting(sdpa_flex_sliding._ChunkedCausalAttention.apply, chunked),
+        ),
     ):
         loss, grads = _loss_and_grads(candidate, batch)
     ref_loss, ref_grads = _loss_and_grads(reference, batch)
     assert len(calls) == varlen_calls, f"{len(calls)} per-document calls, want {varlen_calls}"
+    assert len(chunked) == chunked_calls, f"{len(chunked)} chunked calls, want {chunked_calls}"
     torch.testing.assert_close(loss, ref_loss, rtol=1e-5, atol=1e-6)
     assert grads.keys() == ref_grads.keys()
     for key in ref_grads:
@@ -375,6 +383,70 @@ def test_gemma4_global_shapes_match_fp64_no_worse_than_sdpa():
         assert got <= 1.5 * floor + 1e-4, f"{label}: per-document {got:.2e} against SDPA's {floor:.2e}"
 
 
+def test_gemma4_unmasked_globals_match_fp64_no_worse_than_sdpa():
+    """A causal call with no mask past the budget runs chunked matmul attention, over several chunks, within 1.1x
+    mem-efficient SDPA's error against fp64 at Gemma 4's global shape: weights normalized before their 16-bit
+    rounding put the output 1.25x off."""
+    group, seq, dim, scale = 8, 2048, 512, 1.0
+    generator = torch.Generator(device="cuda").manual_seed(2)
+    q = _rms_normed(1, group, seq, dim, generator=generator).requires_grad_()
+    k = _rms_normed(1, 1, seq, dim, generator=generator).requires_grad_()
+    v = _rms_normed(1, 1, seq, dim, generator=generator).requires_grad_()
+    grad = torch.randn(1, seq, group, dim, device="cuda", generator=generator).bfloat16()
+
+    q64, k64, v64 = (t.detach().double().requires_grad_() for t in (q, k, v))
+    expected = _per_document_reference(q64, k64, v64, [[seq]], scale)
+    expected.backward(grad.double())
+    expected_grads = (q64.grad, k64.grad, v64.grad)
+
+    calls = []
+    with (
+        patch.object(sdpa_flex_sliding, "MATMUL_GLOBAL_BUDGET_BYTES", 0),
+        patch.object(sdpa_flex_sliding, "CHUNKED_SCORE_BYTES", group * seq * 4 * 512),
+        patch.object(
+            sdpa_flex_sliding._ChunkedCausalAttention,
+            "apply",
+            _counting(sdpa_flex_sliding._ChunkedCausalAttention.apply, calls),
+        ),
+    ):
+        assert sdpa_flex_sliding._chunk_rows(group, seq) == 512, "premise: four chunks"
+        out, _ = sdpa_flex_sliding.flex_sliding_attention(
+            causal_attention(group, 1, dim, scale), q, k, v, None, scaling=scale
+        )
+    assert calls == [1], "the call must take chunked matmul attention"
+    out.backward(grad)
+    chunked = _errors(out, (q.grad, k.grad, v.grad), expected, expected_grads)
+
+    q2, k2, v2 = (t.detach().clone().requires_grad_() for t in (q, k, v))
+    with sdpa_kernel([SDPBackend.EFFICIENT_ATTENTION]):
+        ref = torch.nn.functional.scaled_dot_product_attention(
+            q2, k2.expand(-1, group, -1, -1), v2.expand(-1, group, -1, -1), is_causal=True, scale=scale
+        ).transpose(1, 2)
+    ref.backward(grad)
+    sdpa = _errors(ref, (q2.grad, k2.grad, v2.grad), expected, expected_grads)
+    for label, got, floor in zip(("output", "dq", "dk", "dv"), chunked, sdpa, strict=True):
+        assert got <= 1.1 * floor, f"{label}: chunked {got:.2e} against SDPA's {floor:.2e}"
+
+
+def test_chunked_global_attention_saves_no_score_sized_tensor():
+    """Its backward recomputes the scores, so what it saves is the inputs, the output and the log-sum-exp."""
+    heads, seq, dim = 16, 2048, 512
+    q = torch.randn(1, heads, seq, dim, device="cuda", dtype=torch.bfloat16, requires_grad=True)
+    k = torch.randn(1, 2, seq, dim, device="cuda", dtype=torch.bfloat16, requires_grad=True)
+    v = torch.randn(1, 2, seq, dim, device="cuda", dtype=torch.bfloat16, requires_grad=True)
+    saved = {}
+
+    def pack(tensor):
+        saved[tensor.untyped_storage().data_ptr()] = tensor.untyped_storage().nbytes()
+        return tensor
+
+    with torch.autograd.graph.saved_tensors_hooks(pack, lambda tensor: tensor):
+        out = sdpa_flex_sliding._chunked_causal_attention(q, k, v, None, 1.0)
+    assert out is not None
+    inputs_and_output = (2 * q.numel() + k.numel() + v.numel()) * 2 + heads * seq * 4
+    assert sum(saved.values()) <= inputs_and_output, sum(saved.values()) / inputs_and_output
+
+
 def test_gemma4_global_documents_are_isolated_bitwise():
     """Including the second row's (the premise: the perturbed document's own output moves)."""
     rows = [[700, 300, 500], [1000, 500]]
@@ -435,8 +507,10 @@ def run(ctx) -> dict:
         )
     record_check(
         checks,
-        "gemma4_padded_globals_keep_sdpa",
-        lambda: test_gemma4_packed_globals_match_sdpa(_padded([260, 140], GEMMA4_VOCAB), varlen_calls=0),
+        "gemma4_padded_globals_run_chunked",
+        lambda: test_gemma4_packed_globals_match_sdpa(
+            _padded([260, 140], GEMMA4_VOCAB), varlen_calls=0, chunked_calls=GEMMA4_GLOBAL_LAYERS
+        ),
     )
     record_check(
         checks,
@@ -447,6 +521,16 @@ def run(ctx) -> dict:
         checks,
         "gemma4_global_shapes_match_fp64_no_worse_than_sdpa",
         test_gemma4_global_shapes_match_fp64_no_worse_than_sdpa,
+    )
+    record_check(
+        checks,
+        "gemma4_unmasked_globals_match_fp64_no_worse_than_sdpa",
+        test_gemma4_unmasked_globals_match_fp64_no_worse_than_sdpa,
+    )
+    record_check(
+        checks,
+        "chunked_global_attention_saves_no_score_sized_tensor",
+        test_chunked_global_attention_saves_no_score_sized_tensor,
     )
     record_check(
         checks, "gemma4_global_documents_are_isolated_bitwise", test_gemma4_global_documents_are_isolated_bitwise

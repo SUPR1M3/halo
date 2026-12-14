@@ -1,5 +1,6 @@
 """The ``sdpa_flex_sliding`` attention: masked causal layers on compiled FlexAttention, wide-head global layers on
-matmul attention or, on packed rows past its budget, mem-efficient attention per document; the rest on ``sdpa``."""
+matmul attention or, past its budget, mem-efficient attention per document on packed rows and chunked matmul attention
+on other causal ones; the rest on ``sdpa``."""
 
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
 from halo.env import env_flag
 from halo.hardware import is_blackwell_gpu
-from halo.kernels.fp32_matmul import bmm_fp32, to_autocast_dtype
+from halo.kernels.fp32_matmul import bmm_fp32, to_autocast_dtype, wide_dtype
 from halo.log import warn_once
 from halo.models.attention.gpt_oss_sinks import uses_gpt_oss_sinks
 from halo.models.attention.layout import AttentionCall, attention_call, attention_calls, has_sliding_window_layers
@@ -33,8 +34,11 @@ _SDPA_ONLY_KWARGS = ("s_aux", "softcap", "position_bias")
 
 # Saved for backward per score: the fp32 softmax output and the 16-bit weights.
 _SAVED_BYTES_PER_SCORE = 6
-# 16 heads at 4,096 tokens per row; past it a global layer moves to mem-efficient SDPA.
+# 16 heads at 4,096 tokens per row; past it a global layer moves to per-document or chunked attention.
 MATMUL_GLOBAL_BUDGET_BYTES = 2 * 2**30
+# The fp32 scores of one query chunk of the chunked global attention; its backward holds about three times this, which
+# at this size stays below mem-efficient SDPA's own transient at Gemma 4's global shape.
+CHUNKED_SCORE_BYTES = 2**27
 
 # Tuned on Gemma 4's head_dim-256 sliding layers on SM100+. A length-dependent choice would be a guard the compiled
 # kernel recompiles on.
@@ -61,6 +65,7 @@ _INTERVAL_ROWS = 256
 # On the dense mask (empty for a mask SDPA serves), so every layer of a forward shares them and they are freed with it.
 _BLOCK_MASKS_ATTR = "_flex_sliding_block_masks"
 _DOCUMENTS_ATTR = "_flex_sliding_documents"
+_CHUNKS_ATTR = "_flex_sliding_chunks"
 # ``custom_mask_type`` of the mem-efficient kernel: causal from each document's first query and key.
 _CAUSAL_FROM_TOP_LEFT = 1
 
@@ -347,6 +352,167 @@ def _varlen_causal_attention(
     return out.view(batch, seq, heads, dim)
 
 
+def _chunk_rows(rows: int, seq: int) -> int:
+    """Query positions per chunk: whole tiles, at least one, the chunk's scores near :data:`CHUNKED_SCORE_BYTES`."""
+    return max(_TILE, CHUNKED_SCORE_BYTES // (rows * seq * 4) // _TILE * _TILE)
+
+
+def causal_chunks(attention_mask: torch.Tensor | None, seq: int, chunk: int) -> list[tuple[int, int, int, int]] | None:
+    """``(first query, end query, first key, end key)`` of each chunk of ``chunk`` queries, the keys spanning every key
+    some query of the chunk attends in any batch row; ``None`` when a query attends a key past its chunk. Causal from
+    the first key without a mask. Built once per mask tensor and chunk size, with one host sync."""
+    starts = range(0, seq, chunk)
+    if attention_mask is None:
+        return [(start, min(start + chunk, seq), 0, min(start + chunk, seq)) for start in starts]
+    cached = getattr(attention_mask, _CHUNKS_ATTR, {})
+    if chunk in cached:
+        return cached[chunk]
+    attended = attention_mask[:, 0].to(torch.bool).any(dim=0)
+    reached = torch.stack([attended[start : start + chunk].any(dim=0) for start in starts])
+    keys = torch.arange(seq, device=attention_mask.device)
+    first = torch.where(reached, keys, seq).amin(dim=1)
+    end = torch.where(reached, keys + 1, 0).amax(dim=1)
+    chunks = []
+    for start, (key_first, key_end) in zip(starts, torch.stack((first, end), dim=1).tolist(), strict=True):
+        stop = min(start + chunk, seq)
+        if key_end > stop:
+            chunks = None
+            break
+        chunks.append((start, stop, key_first, key_end) if key_end > key_first else (start, stop, 0, 0))
+    setattr(attention_mask, _CHUNKS_ATTR, {**cached, chunk: chunks})
+    return chunks
+
+
+def _chunk_weights(
+    query: torch.Tensor,
+    key: torch.Tensor,
+    allowed: torch.Tensor | None,
+    bounds: tuple[int, int, int, int],
+    scale: float,
+    logsumexp: torch.Tensor | None,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """``(weights, shift)`` of one chunk as ``[B*KV, G*C, W]`` and ``[B*KV, G*C]``, at least fp32, the weights
+    ``exp(scores - shift)``: the probabilities when given the log-sum-exp (backward), else relative to each row's peak
+    score (forward), so the weight that dominates is exactly 1 when rounded to 16 bits. A masked key weighs zero."""
+    start, stop, key_first, key_end = bounds
+    rows, group, _, dim = query.shape
+    scores = bmm_fp32(query[:, :, start:stop].reshape(rows, -1, dim), key[:, key_first:key_end].transpose(1, 2))
+    if scale != 1.0:
+        scores.mul_(scale)
+    if allowed is None:
+        queries = torch.arange(start, stop, device=query.device)
+        keep = torch.arange(key_first, key_end, device=query.device) <= queries[:, None]
+    else:
+        keep = allowed[:, :, start:stop, key_first:key_end]
+        keep = keep.reshape(keep.shape[0], 1, 1, *keep.shape[2:])
+    batch = 1 if allowed is None else allowed.shape[0]
+    grid = scores.view(batch, rows // batch, group, stop - start, key_end - key_first)
+    grid.masked_fill_(~keep, torch.finfo(scores.dtype).min)
+    shift = scores.amax(dim=-1) if logsumexp is None else logsumexp
+    weights = scores.sub_(shift.unsqueeze(-1)).exp_()
+    if allowed is not None:
+        # A query with no allowed key has the dtype minimum as its peak, which would weigh every key 1; it attends
+        # nothing instead, as in an empty chunk.
+        grid.masked_fill_(~keep, 0.0)
+    return weights, shift
+
+
+class _ChunkedCausalAttention(torch.autograd.Function):
+    """Matmul attention over query chunks that saves the output and its log-sum-exp instead of the scores, and
+    recomputes each chunk's in backward; every GEMM takes 16-bit inputs and the logits stay fp32."""
+
+    @staticmethod
+    def forward(ctx, query, key, value, allowed, chunks: list[tuple[int, int, int, int]], scale: float):
+        rows, group, seq, dim = query.shape
+        out = query.new_zeros(rows, group, seq, value.shape[-1])
+        logsumexp = query.new_zeros(rows, group, seq, dtype=wide_dtype(query.dtype))
+        for bounds in chunks:
+            start, stop, key_first, key_end = bounds
+            if key_end == key_first:
+                continue
+            weights, peak = _chunk_weights(query, key, allowed, bounds, scale, None)
+            total = weights.sum(dim=-1, keepdim=True)
+            # Normalized after the GEMM, at its fp32 width; a query that attends nothing has a zero total and output.
+            chunk_out = bmm_fp32(weights.to(value.dtype), value[:, key_first:key_end])
+            out[:, :, start:stop] = chunk_out.div_(total.clamp_min(torch.finfo(total.dtype).tiny)).view(
+                rows, group, stop - start, -1
+            )
+            logsumexp[:, :, start:stop] = (peak + total.squeeze(-1).log()).view(rows, group, stop - start)
+        ctx.save_for_backward(query, key, value, out, logsumexp, allowed)
+        ctx.chunks, ctx.scale = chunks, scale
+        return out
+
+    @staticmethod
+    def backward(ctx, grad: torch.Tensor):
+        query, key, value, out, logsumexp, allowed = ctx.saved_tensors
+        rows, group, _, dim = query.shape
+        grad_query = torch.zeros_like(query)
+        wide = wide_dtype(query.dtype)
+        grad_key = torch.zeros(key.shape, dtype=wide, device=key.device)
+        grad_value = torch.zeros(value.shape, dtype=wide, device=value.device)
+        for bounds in ctx.chunks:
+            start, stop, key_first, key_end = bounds
+            if key_end == key_first:
+                continue
+            chunk_lse = logsumexp[:, :, start:stop].reshape(rows, -1)
+            probabilities, _ = _chunk_weights(query, key, allowed, bounds, ctx.scale, chunk_lse)
+            chunk_grad = grad[:, :, start:stop].reshape(rows, -1, grad.shape[-1]).to(value.dtype)
+            chunk_out = out[:, :, start:stop].reshape(rows, -1, out.shape[-1])
+            weights = probabilities.to(value.dtype)
+            grad_value[:, key_first:key_end] += bmm_fp32(weights.transpose(1, 2), chunk_grad)
+            del weights
+            # The softmax backward in place: dS = P * (dO V^T - rowsum(dO * O)), scaled as the logits were.
+            scores_grad = bmm_fp32(chunk_grad, value[:, key_first:key_end].transpose(1, 2))
+            scores_grad.sub_((chunk_grad.to(wide) * chunk_out.to(wide)).sum(dim=-1, keepdim=True)).mul_(probabilities)
+            del probabilities
+            if ctx.scale != 1.0:
+                scores_grad.mul_(ctx.scale)
+            scores_grad = scores_grad.to(query.dtype)
+            grad_query[:, :, start:stop] = torch.bmm(scores_grad, key[:, key_first:key_end]).view(
+                rows, group, stop - start, dim
+            )
+            grad_key[:, key_first:key_end] += bmm_fp32(
+                scores_grad.transpose(1, 2), query[:, :, start:stop].reshape(rows, -1, dim)
+            )
+        return grad_query, grad_key.to(key.dtype), grad_value.to(value.dtype), None, None, None
+
+
+def _chunked_causal_attention(
+    query: torch.Tensor,
+    key: torch.Tensor,
+    value: torch.Tensor,
+    attention_mask: torch.Tensor | None,
+    scaling: float,
+) -> torch.Tensor | None:
+    """Each KV group's query heads share its keys without a copy. Returns ``[B, S, H, D]``, or ``None`` when a query
+    attends a key past its own chunk."""
+    batch, heads, seq, dim = query.shape
+    kv_heads = key.shape[1]
+    chunks = causal_chunks(attention_mask, seq, _chunk_rows(batch * heads, seq))
+    if chunks is None:
+        return None
+    query, key, value = to_autocast_dtype(query, key, value)
+    with torch.autocast(query.device.type, enabled=False):
+        out = _ChunkedCausalAttention.apply(
+            query.reshape(batch * kv_heads, heads // kv_heads, seq, dim),
+            key.reshape(batch * kv_heads, seq, dim),
+            value.reshape(batch * kv_heads, seq, value.shape[-1]),
+            None if attention_mask is None else attention_mask.to(torch.bool),
+            chunks,
+            scaling,
+        )
+    return out.view(batch, heads, seq, -1).transpose(1, 2).contiguous()
+
+
+def _chunked_serves(query: torch.Tensor, key: torch.Tensor, attention_mask: torch.Tensor | None, causal: bool) -> bool:
+    """A causal call from the first key, or one whose mask holds one ``[S, S]`` grid per batch row."""
+    if query.shape[-2] != key.shape[-2] or query.shape[-2] <= 1:
+        return False
+    if attention_mask is None:
+        return causal
+    return attention_mask.shape == (query.shape[0], 1, query.shape[-2], key.shape[-2])
+
+
 def _flex_widths(head_dim: int, v_head_dim: int) -> bool:
     return min(head_dim, v_head_dim) >= FLEX_MIN_HEAD_DIM and head_dim <= FLASH_MAX_HEAD_DIM
 
@@ -420,7 +586,8 @@ def flex_sliding_attention(
     **kwargs,
 ) -> tuple[torch.Tensor, None]:
     """Mem-efficient-only causal global calls within the budget on matmul attention, masked causal calls on
-    FlexAttention, wide-head ones past the budget on mem-efficient attention per document, the rest on ``sdpa``."""
+    FlexAttention, wide-head ones past the budget on mem-efficient attention per document or else chunked matmul
+    attention, the rest on ``sdpa``."""
     boolean_mask = attention_mask is None or attention_mask.dtype == torch.bool
     eligible = (
         query.is_cuda
@@ -438,11 +605,11 @@ def flex_sliding_attention(
         and (query.shape[-1] > FLASH_MAX_HEAD_DIM or not torch.backends.cuda.flash_sdp_enabled())
     )
     scale = query.shape[-1] ** -0.5 if scaling is None else scaling
+    causal = module.is_causal if is_causal is None else is_causal
     if (
         mem_efficient_only
         and query.shape[:-1].numel() * key.shape[-2] * _SAVED_BYTES_PER_SCORE <= MATMUL_GLOBAL_BUDGET_BYTES
     ):
-        causal = module.is_causal if is_causal is None else is_causal
         return _matmul_global_attention(query, key, value, attention_mask, scale, causal), None
     if eligible and _flex_serves(module, query, key, value, attention_mask, sliding_window, scaling):
         block_masks = row_block_masks(attention_mask)
@@ -452,6 +619,10 @@ def flex_sliding_attention(
         documents = causal_documents(attention_mask)
         if documents is not None:
             return _varlen_causal_attention(query, key, value, documents, scale), None
+    if mem_efficient_only and _chunked_serves(query, key, attention_mask, causal):
+        out = _chunked_causal_attention(query, key, value, attention_mask, scale)
+        if out is not None:
+            return out, None
     return ALL_ATTENTION_FUNCTIONS["sdpa"](
         module, query, key, value, attention_mask, dropout=dropout, scaling=scaling, is_causal=is_causal, **kwargs
     )
@@ -464,7 +635,8 @@ def register_flex_sliding_attention() -> str:
         logger.info(
             f"Registered attention '{SDPA_FLEX_SLIDING}': masked causal layers (sliding windows, packed "
             "documents) on compiled block-sparse FlexAttention, mem-efficient-only global layers on matmul "
-            "attention or, on packed rows past its budget, per-document mem-efficient attention, the rest on SDPA."
+            "attention or, past its budget, per-document mem-efficient attention on packed rows and chunked matmul "
+            "attention on other causal ones, the rest on SDPA."
         )
     return SDPA_FLEX_SLIDING
 

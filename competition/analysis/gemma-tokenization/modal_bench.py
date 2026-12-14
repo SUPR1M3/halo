@@ -20,6 +20,8 @@ import modal
 
 ROWS = ("gemma4-26b-a4b-tokenization-cpu16", "gemma4-26b-a4b-data-processing-cpu16")
 GEMMA = "google/gemma-4-26B-A4B-it"
+# The release tokenizers the gate's text-map tests load from the HF cache (they skip one that is not there).
+TEST_TOKENIZERS = ("Qwen/Qwen3-0.6B", "unsloth/gpt-oss-20b-BF16")
 # The new test files, the existing ones that call the changed functions, and the two conventions the new files and
 # module must meet (file shape, import layering).
 TEST_FILES = (
@@ -34,6 +36,18 @@ TEST_FILES = (
     "tests/cpu/conventions/test_import_layering.py",
 )
 TEST_TIMEOUT_S = 900
+GATE_TIMEOUT_S = 3000
+HERE = "/work/halo/competition/analysis/gemma-tokenization"
+PORT_RANGE = Path("/proc/sys/net/ipv4/ip_local_port_range")
+# tests/common/ports.py's pool runs from 20000 to the kernel's ephemeral floor.
+PORT_POOL_FLOOR = 20000
+PORT_PLUGIN = """import importlib
+
+
+def pytest_configure(config):
+    ports = importlib.import_module("tests.common.ports")
+    ports.ephemeral_floor = lambda: 32768
+"""
 ENV = "export HF_HOME=/tmp/hf HF_DATASETS_CACHE=/tmp/hf/datasets HALO_DATA_ROOT=/tmp/halo; cd /work/halo"
 
 app = modal.App("halo-gemma-tokenization-bench")
@@ -97,8 +111,36 @@ def _step(out: Path, name: str, cmd: str, passed: set[str] | None = None) -> int
     return rc
 
 
+def fix_ports(out: Path) -> str:
+    """Make tests/common/ports.py's pool usable: ``sysctl`` when the sandbox allows it, else a pytest plugin in /tmp
+    that reports a floor of 32768 (the kernel's range stays as it is). Returns which fix holds; logged to ports.log."""
+    before = PORT_RANGE.read_text().split()
+    lines = [f"range before: {' '.join(before)}"]
+    if int(before[0]) >= PORT_POOL_FLOOR:
+        how = "none needed"
+    else:
+        tried = subprocess.run(
+            ["sysctl", "-w", "net.ipv4.ip_local_port_range=32768 60999"], capture_output=True, text=True
+        )
+        after = PORT_RANGE.read_text().split()
+        lines += [
+            f"sysctl exit {tried.returncode}: {(tried.stdout + tried.stderr).strip()}",
+            f"range after: {' '.join(after)}",
+        ]
+        if int(after[0]) >= PORT_POOL_FLOOR:
+            how = "sysctl"
+        else:
+            Path("/tmp/portfix").mkdir(exist_ok=True)
+            Path("/tmp/portfix/halo_port_floor.py").write_text(PORT_PLUGIN)
+            how = "plugin"
+    lines.append(f"PORT FIX: {how}")
+    (out / "ports.log").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines), flush=True)
+    return how
+
+
 # 32 physical cores = 64 vCPUs, so 16 pinned workers never share a core with the driver.
-@app.function(image=image, cpu=32.0, memory=65536, timeout=2 * 3600, volumes={"/vol": volume})
+@app.function(image=image, cpu=32.0, memory=65536, timeout=4 * 3600, volumes={"/vol": volume})
 def bench(
     branch: str,
     base: str,
@@ -110,6 +152,13 @@ def bench(
     runs: list[tuple[str, ...]] | None = None,
     traces: bool = False,
     ref_tests: list[tuple[str, str]] | None = None,
+    gate: str | None = None,
+    probe_ref: str | None = None,
+    gate_args: str = "",
+    paired: str = "",
+    gate_refs: str = "",
+    seed_hub: bool = False,
+    gate_timeout: int = GATE_TIMEOUT_S,
 ) -> dict:
     """``runs``: (label, row, base commit) triples measured against the checkout, in order; by default each of
     ``rows`` against ``base``, labelled by its row. A fourth element names another commit to measure as the head,
@@ -161,7 +210,81 @@ def bench(
     print("\n".join(lines), flush=True)
     volume.commit()
 
+    heads_ok: dict[str, bool] = {}
+    if gate:
+        how = fix_ports(out)
+        plugin = "-p halo_port_floor" if how == "plugin" else ""
+        # seed_hub: every Hub file the CPU tier reads (tests.common.hub_seed), and a miss fails its test, not skips.
+        seed = f"{ENV}; set -e; cd {checkout(resolved[-1][3])} && HF_HUB_DISABLE_PROGRESS_BARS=1 python -m tests.common.hub_seed"
+        gate_env = "export HALO_TEST_REQUIRE_HUB_CACHE=1; " if seed_hub else ""
+        _step(
+            out,
+            "hf_download",
+            seed
+            if seed_hub
+            else f"{ENV}; set -e; hf download {GEMMA} tokenizer.json tokenizer_config.json config.json chat_template.jinja; "
+            + "; ".join(
+                f"hf download {repo} tokenizer.json tokenizer_config.json config.json" for repo in TEST_TOKENIZERS
+            ),
+        )
+        # A chain of heads, each one commit on the last, may gate only its final head: the others are its prefixes.
+        gated = [ref for ref in gate_refs.split(",") if ref] or list(
+            dict.fromkeys(r[3] for r in resolved if len(r) > 3)
+        )
+        for ref in gated:
+            head_dir = checkout(ref)
+            ruff = _step(
+                out,
+                f"ruff_at_{ref}",
+                f"{ENV} && cd {head_dir} && ruff --version && ruff check --no-cache . && "
+                "ruff format --no-cache --check halo tests",
+                passed,
+            )
+            tests = _step(
+                out,
+                f"gate_at_{ref}",
+                f"{ENV} && {gate_env}cd {head_dir} && export PYTHONPATH={head_dir}:/tmp/portfix && "
+                "N=$(python -c 'import xdist' 2>/dev/null && echo '-n8'); echo xdist: ${N:-none}; "
+                f"timeout {gate_timeout} python {HERE}/test_gate.py {shlex.quote(gate)} {out}/gate_{ref} $N {plugin} {gate_args}",
+                passed,
+            )
+            heads_ok[ref] = ruff == 0 and tests == 0
+            if paired:
+                # Known environment failures: run serially on the run's base and on this head; the head may fail one
+                # only as the base does.
+                base_ref = next(run[2] for run in resolved if len(run) > 3 and run[3] == ref)
+                nodeids = " ".join(shlex.quote(nodeid) for nodeid in paired.split(",") if nodeid)
+                pair = _step(
+                    out,
+                    f"paired_at_{ref}",
+                    f"{ENV} && timeout {GATE_TIMEOUT_S} python {HERE}/paired_gate.py {checkout(base_ref)} {head_dir} "
+                    f"{out}/paired_{ref} {nodeids} -- {gate_args}",
+                    passed,
+                )
+                heads_ok[ref] = heads_ok[ref] and pair == 0
+            status[f"gate {ref}"] = 0 if heads_ok[ref] else 1
+        (out / "gates.log").write_text(
+            f"port fix: {how}\n" + "".join(f"{ref}: {'PASS' if ok else 'FAIL'}\n" for ref, ok in heads_ok.items())
+        )
+        volume.commit()
+    if probe_ref:
+        probe_dir = checkout(probe_ref)
+        status["thread probe"] = _step(
+            out,
+            "thread_probe",
+            f"{ENV} && python {HERE}/fetch.py /tmp/probe-data && cd {probe_dir} && export PYTHONPATH={probe_dir} && "
+            f"TOKENIZERS_PARALLELISM=true python {HERE}/thread_probe.py /tmp/probe-data {out}/probe_control.json "
+            f"--control && cat {out}/probe_control.json && echo image TOKENIZERS_PARALLELISM=$TOKENIZERS_PARALLELISM && "
+            f"python {HERE}/thread_probe.py /tmp/probe-data {out}/thread_probe.json",
+            passed,
+        )
+
     for label, row, run_base, *head_ref in resolved:
+        # With --gate-refs a failed gate stops every point of the chain, not only the gated head's.
+        if head_ref and (not heads_ok.get(head_ref[0], True) or (gate_refs and not all(heads_ok.values()))):
+            print(f"\n===== {label}: head {head_ref[0]} failed its gate, not measured", flush=True)
+            status[f"run {label}"] = "not measured (gate)"
+            continue
         root = f"/tmp/ref-{label}"
         kept = out / "results" / label
         head_dir = checkout(head_ref[0]) if head_ref else "/work/halo"
@@ -234,6 +357,17 @@ if __name__ == "__main__":
     )
     parser.add_argument("--traces", action="store_true", help="the usage-map traces")
     parser.add_argument("--ref-tests", default="", help="comma-separated commit:test_path pairs, run at that commit")
+    parser.add_argument(
+        "--gate", default="", help="comma-separated test paths every run head must pass before any launch"
+    )
+    parser.add_argument("--probe-ref", default="", help="commit to run thread_probe.py in")
+    parser.add_argument("--gate-args", default="", help="extra pytest arguments for the gate, e.g. '-m cpu'")
+    parser.add_argument(
+        "--paired", default="", help="comma-separated node ids run serially on base and head; see paired_gate.py"
+    )
+    parser.add_argument("--gate-refs", default="", help="comma-separated heads to gate; by default every run head")
+    parser.add_argument("--seed-hub", action="store_true", help="seed the Hub cache; a missing repo fails its test")
+    parser.add_argument("--gate-timeout", type=int, default=GATE_TIMEOUT_S)
     args = parser.parse_args()
     call = modal.Function.from_name(app.name, "bench").spawn(
         args.branch,
@@ -246,5 +380,12 @@ if __name__ == "__main__":
         [_parse_run(entry) for entry in args.runs.split(",") if entry] or None,
         args.traces,
         [tuple(entry.split(":", 1)) for entry in args.ref_tests.split(",") if entry],
+        args.gate or None,
+        args.probe_ref or None,
+        args.gate_args,
+        args.paired,
+        args.gate_refs,
+        args.seed_hub,
+        args.gate_timeout,
     )
     print(call.object_id)

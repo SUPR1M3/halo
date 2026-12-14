@@ -278,15 +278,25 @@ def _text_balanced_ranges(dataset: Dataset, column: str, parts: int) -> Dataset:
     return Dataset.from_dict({"start": bounds[:-1].tolist(), "end": bounds[1:].tolist()})
 
 
-def _map_ranges(ranges: dict, rows: Dataset, fn: Callable) -> dict[str, list]:
-    """``fn`` over every row of each range, in order, given each row as a per-row map gives it."""
+def _map_ranges(ranges: dict, rows: Dataset, fn: Callable, batched: bool) -> dict[str, list] | pa.Table:
+    """``fn`` over each range in order: the range as one batch when ``batched``, else each row as a per-row map gives
+    it. A batched ``fn`` that returns a ``pa.Table`` gives the ranges' tables concatenated."""
     out = collections.defaultdict(list)
+    tables = []
     for start, end in zip(ranges["start"], ranges["end"], strict=True):
         block = rows[start:end]
+        if batched:
+            mapped = fn(block)
+            if isinstance(mapped, pa.Table):
+                tables.append(mapped)
+                continue
+            for key, values in mapped.items():
+                out[key].extend(values)
+            continue
         for i in range(end - start):
             for key, value in fn({name: values[i] for name, values in block.items()}).items():
                 out[key].append(value)
-    return dict(out)
+    return pa.concat_tables(tables) if tables else dict(out)
 
 
 def coordinated_map(
@@ -311,17 +321,21 @@ def coordinated_map(
     )
     if not balanced:
         return _cached_map_or_filter("map", dataset, map_fn, desc, num_proc, map_kwargs, cache_key_extras)
-    if set(map_kwargs) != {"remove_columns"} or sorted(map_kwargs["remove_columns"]) != sorted(dataset.column_names):
+    batched = map_kwargs.get("batched") is True
+    if set(map_kwargs) - {"batched"} != {"remove_columns"} or sorted(map_kwargs["remove_columns"]) != sorted(
+        dataset.column_names
+    ):
         raise ValueError(
-            f"coordinated_map balances only a per-row map that drops every source column; balance_by={balance_by!r} "
-            f"got {sorted(map_kwargs)}. Pass remove_columns=dataset.column_names alone, or drop balance_by."
+            f"coordinated_map balances only a map that drops every source column; balance_by={balance_by!r} got "
+            f"{sorted(map_kwargs)}. Pass remove_columns=dataset.column_names, and batched=True for a batched map, or "
+            f"drop balance_by."
         )
     # The ranges' map takes the plain map's cache name as its key: the source rows and map_fn are not in its own.
     source = map_cache_file_name("map", map_fn, dataset, desc, map_kwargs, cache_key_extras=cache_key_extras)
     return _cached_map_or_filter(
         "map",
         _text_balanced_ranges(dataset, balance_by, num_proc * _RANGES_PER_WORKER),
-        functools.partial(_map_ranges, rows=dataset, fn=map_fn),
+        functools.partial(_map_ranges, rows=dataset, fn=map_fn, batched=batched),
         desc,
         num_proc,
         {"batched": True, "batch_size": 1, "remove_columns": ["start", "end"]},

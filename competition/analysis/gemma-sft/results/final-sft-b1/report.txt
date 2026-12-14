@@ -1,0 +1,26 @@
+gemma4-26b-a4b-sft-ep2: base db5cca3f2f52, head 93003b0eefc3
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 1k, batch 1                    3,489.9             3,243.4    0.929     101.8     101.9  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band FAIL, loss_mean FAIL
+seq 1k, batch 8                   13,062.0            16,741.6    1.282     154.6     154.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band FAIL, loss_mean ok
+seq 2k, batch 1                    6,469.6             6,347.1    1.000     101.9     101.9  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+seq 2k, batch 4                   13,959.2            15,969.6    1.144     158.1     158.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 1                   10,087.1            10,284.1    1.000     121.9     121.9  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band FAIL, loss_mean ok (within noise)
+seq 4k, batch 2                   11,643.2            15,176.5    1.303     151.8     151.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band FAIL, loss_mean ok
+seq 8k, batch 1                    9,422.8            13,680.8    1.452     151.6     151.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean FAIL
+seq 16k, batch 1                         -                   -        -         -         -  does not fit on base and head
+seq 32k, batch 1                         -                   -        -         -         -  does not fit on base and head
+gain (geometric mean over 7 of 9 points): 1.145 (+14.5%, 5 points outside noise)
+FAIL seq 1k, batch 1: loss_band
+FAIL seq 1k, batch 1: loss_mean
+FAIL seq 1k, batch 8: loss_band
+FAIL seq 4k, batch 1: loss_band
+FAIL seq 4k, batch 2: loss_band
+FAIL seq 8k, batch 1: loss_mean
+
+No result block:
+- a check failed: seq 1k, batch 1: loss_band
+- a check failed: seq 1k, batch 1: loss_mean
+- a check failed: seq 1k, batch 8: loss_band
+- a check failed: seq 4k, batch 1: loss_band
+- a check failed: seq 4k, batch 2: loss_band
+- a check failed: seq 8k, batch 1: loss_mean
