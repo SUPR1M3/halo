@@ -8,7 +8,7 @@ The same branch also makes data processing and tokenization faster. I measured t
 in Part B. Only the main row counts for the score, so Part A is the important part.
 
 I have tied every number in the writeup below to the run that produced it, a `compare.py report`, a probe's output, or the
-night logs(log of the work, tried ideas and why they were either included or discarded can be found here, just a byproduct of my work in general as it help me keep track of and sometimes pick up old ideas that I may have a new outlook on down the line) (`NIGHT_LOG.md` in this folder, and `../gemma-tokenization/NIGHT_LOG.md` for Part B). 
+night logs (log of the work, tried ideas and why they were either included or discarded can be found here, just a byproduct of my work in general as it helps me keep track of and sometimes pick up old ideas that I may have a new outlook on down the line) (`NIGHT_LOG.md` in this folder, and `../gemma-tokenization/NIGHT_LOG.md` for Part B). 
 
 Note: Modal means the reference kit running on Modal's B200 containers with the public Halo image.
 
@@ -18,7 +18,7 @@ Note: Modal means the reference kit running on Modal's B200 containers with the 
 ## 1. Summary
 
 I started with profiling and when I profiled the base step at 8k tokens, I noticed 42% of the GPU's busy time went to Gemma 4's 5 global attention layers.
-Those layers have a head_dim of 512 and only 2 key and value(KV) heads for 16 query heads. When the attention scores are too large for Halo's matmul path, Halo sends the layers to SDPA's memory-efficient kernel. That kernel copies each KV head 8 times and ran at about 45 TFLOP/s on B200, I chose to target the clear inefficiency here.
+Those layers have a head_dim of 512 and only 2 key and value (KV) heads for 16 query heads. When the attention scores are too large for Halo's matmul path, Halo sends the layers to SDPA's memory-efficient kernel. That kernel copies each KV head 8 times and ran at about 45 TFLOP/s on B200. I chose to target the clear inefficiency here.
 
 I replaced that fallback with chunked matmul attention. The queries go through in chunks of 128 MiB of scores, each
 chunk reads only the keys it can see, and the KV heads are never copied. The change is in one file,
